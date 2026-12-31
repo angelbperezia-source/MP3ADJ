@@ -163,11 +163,18 @@
         for (let i = 0; i < 4; i++) bass += freq.arr[i];
         return { f: freq.arr, t: time.arr, level: sum / (n * 255) * 1.7, bass: bass / (4 * 255) };
     }
+    const PLATOS = {};
+    [['default', 'oscuro'], ['hacker', 'hacker']].forEach(([skin, f]) => { PLATOS[skin] = new Image(); PLATOS[skin].src = './skins/' + f + '-platillo.webp'; });
     function drawJog(cv, S, playing, now) {
         const c = st.colors, pixel = st.skin === 'retro', ctx = fitCanvas(cv, pixel);
         if (!ctx) return;
         const W = cv.width, cx = W / 2, R = W / 2 * 0.97;
         ctx.clearRect(0, 0, W, W);
+        const img = PLATOS[st.skin];
+        if (img && img.complete && img.naturalWidth) {
+            ctx.save(); ctx.translate(cx, cx); ctx.rotate(st.angle); ctx.drawImage(img, -R, -R, R * 2, R * 2); ctx.restore();
+            return;
+        }
         // aro metálico
         const metal = ctx.createRadialGradient(cx, cx, R * 0.78, cx, cx, R);
         metal.addColorStop(0, '#1b1d22'); metal.addColorStop(0.55, '#454952'); metal.addColorStop(0.8, '#1a1c20'); metal.addColorStop(1, '#2d3036');
