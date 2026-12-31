@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'mp3a-shell-v32';
-const ASSET_CACHE = 'mp3a-assets-v32';
+const SHELL_CACHE = 'mp3a-shell-v33';
+const ASSET_CACHE = 'mp3a-assets-v33';
 const APP_SCOPE = self.registration.scope;
 const APP_SHELL_URLS = [
     new URL('./', APP_SCOPE).href,
@@ -35,22 +35,22 @@ const OPTIONAL_SHELL_URLS = [
     new URL('./player-skins.css', APP_SCOPE).href,
     new URL('./deck-strip.js', APP_SCOPE).href,
     new URL('./rediseno.css', APP_SCOPE).href,
-    new URL('./skins/oscuro-platillo.webp', APP_SCOPE).href,
-    new URL('./skins/oscuro-brazo.webp', APP_SCOPE).href,
-    new URL('./skins/oscuro-panel.webp', APP_SCOPE).href,
-    new URL('./skins/oscuro-perilla.webp', APP_SCOPE).href,
-    new URL('./skins/oscuro-logo.webp', APP_SCOPE).href,
-    new URL('./skins/oscuro-boton-normal.webp', APP_SCOPE).href,
-    new URL('./skins/oscuro-boton-presionado.webp', APP_SCOPE).href,
-    new URL('./skins/oscuro-boton-encendido.webp', APP_SCOPE).href,
-    new URL('./skins/hacker-platillo.webp', APP_SCOPE).href,
-    new URL('./skins/hacker-brazo.webp', APP_SCOPE).href,
-    new URL('./skins/hacker-panel.webp', APP_SCOPE).href,
-    new URL('./skins/hacker-perilla.webp', APP_SCOPE).href,
-    new URL('./skins/hacker-logo.webp', APP_SCOPE).href,
-    new URL('./skins/hacker-boton-normal.webp', APP_SCOPE).href,
-    new URL('./skins/hacker-boton-presionado.webp', APP_SCOPE).href,
-    new URL('./skins/hacker-boton-encendido.webp', APP_SCOPE).href
+    new URL('./oscuro-platillo.webp', APP_SCOPE).href,
+    new URL('./oscuro-brazo.webp', APP_SCOPE).href,
+    new URL('./oscuro-panel.webp', APP_SCOPE).href,
+    new URL('./oscuro-perilla.webp', APP_SCOPE).href,
+    new URL('./oscuro-logo.webp', APP_SCOPE).href,
+    new URL('./oscuro-boton-normal.webp', APP_SCOPE).href,
+    new URL('./oscuro-boton-presionado.webp', APP_SCOPE).href,
+    new URL('./oscuro-boton-encendido.webp', APP_SCOPE).href,
+    new URL('./hacker-platillo.webp', APP_SCOPE).href,
+    new URL('./hacker-brazo.webp', APP_SCOPE).href,
+    new URL('./hacker-panel.webp', APP_SCOPE).href,
+    new URL('./hacker-perilla.webp', APP_SCOPE).href,
+    new URL('./hacker-logo.webp', APP_SCOPE).href,
+    new URL('./hacker-boton-normal.webp', APP_SCOPE).href,
+    new URL('./hacker-boton-presionado.webp', APP_SCOPE).href,
+    new URL('./hacker-boton-encendido.webp', APP_SCOPE).href
 ];
 const EXTERNAL_ORIGINS = new Set([
     'https://cdn.tailwindcss.com',
