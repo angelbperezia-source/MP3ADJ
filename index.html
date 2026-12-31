@@ -631,6 +631,7 @@
     <link rel="stylesheet" href="./dj-skins.css">
     <link rel="stylesheet" href="./dj-skins-art.css">
     <link rel="stylesheet" href="./dj-hud.css">
+    <link rel="stylesheet" href="./rediseno.css">
 </head>
 <body class="min-h-screen flex flex-col justify-between relative selection:bg-emerald-500 selection:text-black mobile-view-music">
 
@@ -866,6 +867,8 @@
                 </div>
             </div>
 
+            <section id="deck-strip" class="deck-strip" aria-label="Consola de audio"></section>
+
             <!-- CONTENEDOR CAMBIANTE SEGÚN EL TEMA -->
             <div id="theme-game-wrapper" class="theme-card p-4 flex-1 flex flex-col justify-between min-h-[360px] collapsible-block relative overflow-hidden">
 
@@ -875,10 +878,13 @@
                         <img src="./ICONO NEW.jpg" alt="MP3 A Studio" class="w-full h-full object-contain">
                     </div>
                     <h3 class="text-lg font-bold">Selecciona un Tema Interactivo Arriba</h3>
-                    <p class="text-xs opacity-75 max-w-md leading-relaxed">
-                        Cada tema transforma esta zona en una experiencia única:<br>
-                        <strong>Retro:</strong> Aventura de plataformas 8-bit • <strong>Futbool:</strong> Estadio y fútbol • <strong>Hacker:</strong> Terminal de Código y Derrumbe • <strong>Synthwave:</strong> Fuegos Artificiales rítmicos • <strong>Cómic:</strong> Lápiz de Dibujo.
-                    </p>
+                    <p class="text-xs max-w-md leading-relaxed"><b>1.</b> Agregá tu música &nbsp; <b>2.</b> Tocá play &nbsp; <b>3.</b> Elegí un tema abajo</p>
+                    <div class="firma"><pre id="calavera" aria-hidden="true"></pre><div>
+                        <b>&lt;angel nomas/&gt;</b>
+                        <a href="https://www.facebook.com/profile.php?id=61564080877000" target="_blank" rel="noopener"><i class="fa-brands fa-facebook"></i> Facebook</a>
+                        <a href="https://wa.me/5493624608544" target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> WhatsApp</a>
+                        <a href="https://www.instagram.com/angelnomas10?stkn=OGVja281aTR0Ym85" target="_blank" rel="noopener"><i class="fa-brands fa-instagram"></i> Instagram</a>
+                    </div></div>
                     <div class="flex flex-wrap justify-center gap-2 mt-2">
                         <button onclick="setTheme('retro')" class="px-3 py-1.5 rounded text-xs font-bold bg-[#29366f] text-[#ffcd75]">Probar Aventura Retro</button>
                         <button onclick="setTheme('futbool')" class="px-3 py-1.5 rounded text-xs font-bold bg-sky-600 text-white">Probar Futbool</button>
@@ -957,8 +963,8 @@
                             </div>
                         </div>
                         <div class="flex items-center gap-2">
-                            <span id="ice-progress" class="text-xs font-bold bg-sky-500/30 px-2.5 py-1 rounded-full border border-sky-200/40">0% Roto</span>
-                            <button onclick="initIceGame()" class="px-3 py-1 rounded-full text-xs font-bold bg-white/20 hover:bg-white/30 transition">Nuevo Hielo</button>
+                            <span id="ice-progress" class="text-xs font-bold bg-sky-500/30 px-2.5 py-1 rounded-full border border-sky-200/40">Goles 0 · Atajadas 0</span>
+                            <button onclick="initIceGame()" class="px-3 py-1 rounded-full text-xs font-bold bg-white/20 hover:bg-white/30 transition">Reiniciar tanda</button>
                         </div>
                     </div>
                     <div class="relative w-full h-60 sm:h-64 rounded-2xl overflow-hidden border border-white/40 bg-gradient-to-b from-sky-900/60 to-cyan-950/80">
@@ -1034,7 +1040,7 @@
                                 <h3 class="text-sm font-bold text-[#ff71ce] flex items-center gap-1.5">
                                     <i class="fa-solid fa-wand-magic-sparkles"></i> PIROTECNIA SYNTHWAVE AUDIO-REACTIVA
                                 </h3>
-                                <p class="text-[11px] text-[#01cdfe]">Los fuegos artificiales detonan automáticamente según el <b>BASS</b> y la <b>VELOCIDAD</b> de la música (o haz clic para lanzar)</p>
+                                <p class="text-[11px] text-[#01cdfe]">Los cohetes salen solo con los golpes fuertes de bajo (40 a 150 Hz).</p>
                             </div>
                         </div>
                         <button onclick="launchManualFirework()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-[#ff71ce] text-black hover:scale-105 transition">
@@ -1082,6 +1088,8 @@
                                 <option value="5" selected>Lápiz Medio</option>
                                 <option value="10">Marcador Grueso</option>
                             </select>
+                            <button onclick="stepComic(-1)" title="Ctrl+Z" class="px-3 py-1 bg-white text-black text-xs font-bold border-2 border-black"><i class="fa-solid fa-rotate-left"></i> Volver</button>
+                            <button onclick="stepComic(1)" title="Ctrl+Y" class="px-3 py-1 bg-white text-black text-xs font-bold border-2 border-black"><i class="fa-solid fa-rotate-right"></i> Rehacer</button>
                             <button onclick="clearComicCanvas()" class="px-3 py-1 bg-red-500 text-white text-xs font-bold border-2 border-black">
                                 <i class="fa-solid fa-eraser"></i> Limpiar
                             </button>
@@ -1100,7 +1108,7 @@
     </main>
 
     <!-- CONSOLA DJ VIVA (deck-strip.js): jog, vúmetros, EQ y filtro reales -->
-    <section id="deck-strip" class="deck-strip" aria-label="Consola de audio"></section>
+    
 
     <div id="dj-mode" aria-label="Modo DJ" aria-hidden="true"></div>
 
@@ -1957,10 +1965,15 @@
             hackerNameVisualizer.style.transform = `scale(${nameScale})`;
             hackerNameVisualizer.style.textShadow = `0 0 ${8 + namePulse * 28}px rgba(0, 255, 65, ${0.45 + namePulse * 0.55})`;
 
-            if (currentTheme === 'synthwave' && isPlaying && bassEnergy > 58) {
-                if (Math.random() < 0.28 * playbackRate) {
-                    spawnFirework(true);
-                }
+            if (currentTheme === 'synthwave' && isPlaying && analyser) {
+                const hz = audioCtx.sampleRate / analyser.fftSize;
+                const a = Math.floor(40 / hz), b = Math.max(a + 1, Math.ceil(150 / hz));
+                let sum = 0;
+                for (let i = a; i <= b; i++) sum += dataArray[i];
+                const kick = sum / ((b - a + 1) * 2.55);
+                const t = performance.now();
+                if (kick > 68 && kick > kickAvg * 1.1 && t - lastKick > 420) { lastKick = t; spawnFirework(true); }
+                kickAvg = kickAvg * 0.92 + kick * 0.08;
             }
 
             if (analyser && isPlaying && visMode === 'wave') analyser.getByteTimeDomainData(timeData || (timeData = new Uint8Array(analyser.fftSize)));
@@ -2386,160 +2399,69 @@
         }
 
         /* =========================================================================
-           5. TEMA FUTBOOL: ROMPE EL HIELO (BLOQUES FRACTURABLES + ESQUIRLAS)
+           5. TEMA FUTBOOL: PENALES CONTRA EL ARQUERO
            ========================================================================= */
         const iceCanvas = document.getElementById('ice-canvas');
         const iceCtx = iceCanvas.getContext('2d');
-        let iceBlocks = [];
-        let iceShards = [];
-        let isBreakingIce = false;
-
+        let pk = { goles: 0, ataj: 0, shot: null };
         function resizeIceCanvas() {
             iceCanvas.width = iceCanvas.parentElement.clientWidth;
             iceCanvas.height = iceCanvas.parentElement.clientHeight;
         }
-
-        function initIceGame() {
-            resizeIceCanvas();
-            iceBlocks = [];
-            iceShards = [];
-            const cols = 8;
-            const rows = 5;
-            const bw = iceCanvas.width / cols;
-            const bh = iceCanvas.height / rows;
-
-            for (let r = 0; r < rows; r++) {
-                for (let c = 0; c < cols; c++) {
-                    iceBlocks.push({
-                        x: c * bw,
-                        y: r * bh,
-                        w: bw,
-                        h: bh,
-                        hp: 2,
-                        shimmer: Math.random() * Math.PI * 2
-                    });
-                }
-            }
-            updateIceProgress();
-        }
-
         function updateIceProgress() {
-            const total = iceBlocks.length * 2;
-            const remaining = iceBlocks.reduce((acc, b) => acc + b.hp, 0);
-            const pct = Math.round(((total - remaining) / total) * 100);
-            document.getElementById('ice-progress').textContent = `${pct}% Roto`;
+            document.getElementById('ice-progress').textContent = `Goles ${pk.goles} · Atajadas ${pk.ataj}`;
         }
-
-        function hitIceAt(clientX, clientY) {
-            const rect = iceCanvas.getBoundingClientRect();
-            const x = clientX - rect.left;
-            const y = clientY - rect.top;
-
-            iceBlocks.forEach(b => {
-                if (b.hp > 0 && x >= b.x && x <= b.x + b.w && y >= b.y && y <= b.y + b.h) {
-                    b.hp--;
-                    for (let i = 0; i < 10; i++) {
-                        iceShards.push({
-                            x: x,
-                            y: y,
-                            vx: (Math.random() - 0.5) * 7,
-                            vy: (Math.random() - 0.7) * 7,
-                            size: 3 + Math.random() * 5,
-                            alpha: 1,
-                            rot: Math.random() * Math.PI
-                        });
-                    }
-                    updateIceProgress();
-                }
-            });
-        }
-
-        iceCanvas.addEventListener('mousedown', (e) => { isBreakingIce = true; hitIceAt(e.clientX, e.clientY); });
-        iceCanvas.addEventListener('mousemove', (e) => { if (isBreakingIce) hitIceAt(e.clientX, e.clientY); });
-        window.addEventListener('mouseup', () => { isBreakingIce = false; });
-        iceCanvas.addEventListener('touchstart', (e) => {
-            const t = e.touches[0];
-            hitIceAt(t.clientX, t.clientY);
+        function initIceGame() { resizeIceCanvas(); pk = { goles: 0, ataj: 0, shot: null }; updateIceProgress(); }
+        iceCanvas.addEventListener('pointerdown', (e) => {
+            if (pk.shot) return;
+            const r = iceCanvas.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width;
+            const y = Math.max(.14, Math.min(.66, (e.clientY - r.top) / r.height));
+            if (x < .12 || x > .88) return;
+            const lee = Math.random() < .55;
+            const kx = lee ? x + (Math.random() - .5) * .12 : .2 + Math.random() * .6;
+            const ky = lee ? y : .25 + Math.random() * .35;
+            pk.shot = { x, y, kx, ky, t: performance.now(), done: false, save: Math.hypot(kx - x, ky - y) < .13 };
         });
-        iceCanvas.addEventListener('touchmove', (e) => {
-            const t = e.touches[0];
-            hitIceAt(t.clientX, t.clientY);
-        });
-
         function renderIceLoop() {
             requestAnimationFrame(renderIceLoop);
             if (currentTheme !== 'futbool') return;
-
-            const w = iceCanvas.width;
-            const h = iceCanvas.height;
-            iceCtx.clearRect(0, 0, w, h);
-
-            const grad = iceCtx.createRadialGradient(w / 2, h / 2, 10, w / 2, h / 2, w * 0.6);
-            grad.addColorStop(0, '#38bdf8');
-            grad.addColorStop(0.5, '#0284c7');
-            grad.addColorStop(1, '#082f49');
-            iceCtx.fillStyle = grad;
-            iceCtx.fillRect(0, 0, w, h);
-
-            iceCtx.save();
-            iceCtx.translate(w / 2, h / 2);
-            iceCtx.rotate(Date.now() * 0.001);
-            iceCtx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-            iceCtx.beginPath();
-            iceCtx.moveTo(0, -35);
-            iceCtx.lineTo(28, 0);
-            iceCtx.lineTo(0, 35);
-            iceCtx.lineTo(-28, 0);
-            iceCtx.closePath();
-            iceCtx.fill();
-            iceCtx.restore();
-
-            iceBlocks.forEach(b => {
-                if (b.hp <= 0) return;
-                b.shimmer += 0.03;
-                iceCtx.fillStyle = b.hp === 2 ? 'rgba(224, 242, 254, 0.78)' : 'rgba(186, 230, 253, 0.45)';
-                iceCtx.fillRect(b.x + 1, b.y + 1, b.w - 2, b.h - 2);
-
-                iceCtx.strokeStyle = 'rgba(255, 255, 255, 0.8)';
-                iceCtx.lineWidth = 1.5;
-                iceCtx.strokeRect(b.x + 1, b.y + 1, b.w - 2, b.h - 2);
-
-                if (b.hp === 1) {
-                    iceCtx.beginPath();
-                    iceCtx.moveTo(b.x + 5, b.y + 5);
-                    iceCtx.lineTo(b.x + b.w * 0.5, b.y + b.h * 0.5);
-                    iceCtx.lineTo(b.x + b.w - 6, b.y + b.h * 0.3);
-                    iceCtx.moveTo(b.x + b.w * 0.5, b.y + b.h * 0.5);
-                    iceCtx.lineTo(b.x + b.w * 0.3, b.y + b.h - 4);
-                    iceCtx.stroke();
-                }
-            });
-
-            for (let i = iceShards.length - 1; i >= 0; i--) {
-                const s = iceShards[i];
-                s.x += s.vx;
-                s.y += s.vy;
-                s.vy += 0.25;
-                s.alpha -= 0.025;
-                if (s.alpha <= 0) {
-                    iceShards.splice(i, 1);
-                    continue;
-                }
-                iceCtx.save();
-                iceCtx.globalAlpha = s.alpha;
-                iceCtx.translate(s.x, s.y);
-                iceCtx.rotate(s.rot);
-                iceCtx.fillStyle = '#ffffff';
-                iceCtx.beginPath();
-                iceCtx.moveTo(0, -s.size);
-                iceCtx.lineTo(s.size, s.size);
-                iceCtx.lineTo(-s.size, s.size);
-                iceCtx.closePath();
-                iceCtx.fill();
-                iceCtx.restore();
+            const w = iceCanvas.width, h = iceCanvas.height, c = iceCtx, now = performance.now();
+            const g = pk.shot, age = g ? (now - g.t) / 1000 : 0, k = Math.min(1, age / .45);
+            const line = (x1, y1, x2, y2, col, lw) => { c.strokeStyle = col; c.lineWidth = lw; c.lineCap = 'round'; c.beginPath(); c.moveTo(x1, y1); c.lineTo(x2, y2); c.stroke(); };
+            const dot = (x, y, r, col) => { c.fillStyle = col; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill(); };
+            c.fillStyle = '#0a1630'; c.fillRect(0, 0, w, h);
+            for (let i = 0; i < 8; i++) { c.fillStyle = i % 2 ? '#1f7a3d' : '#248a46'; c.fillRect(i * w / 8, h * .7, w / 8 + 1, h * .3); }
+            for (let x = .12; x <= .88; x += .04) line(x * w, h * .1, x * w, h * .72, '#ffffff22', 1);
+            for (let y = .1; y <= .72; y += .08) line(w * .12, y * h, w * .88, y * h, '#ffffff22', 1);
+            line(w * .12, h * .1, w * .88, h * .1, '#fff', 6);
+            line(w * .12, h * .1, w * .12, h * .72, '#fff', 6);
+            line(w * .88, h * .1, w * .88, h * .72, '#fff', 6);
+            // arquero
+            const dance = g && g.done && g.save;
+            const x = (g ? .5 + (g.kx - .5) * k : .5 + Math.sin(now / 500) * .04) * w;
+            const y = (g ? .5 + (g.ky - .5) * k : .5) * h + (dance ? Math.abs(Math.sin(now / 90)) * -8 : 0);
+            const s = h / 240, lean = g ? (g.kx - .5) * k * 1.6 : 0;
+            c.save(); c.translate(x, y); c.rotate(dance ? Math.sin(now / 120) * .2 : lean);
+            const up = g ? -34 : -8 + Math.sin(now / 250) * 6;
+            line(-8 * s, 20 * s, -18 * s, 50 * s, '#111', 10 * s); line(8 * s, 20 * s, 18 * s, 50 * s, '#111', 10 * s);
+            line(0, -14 * s, 0, 18 * s, '#19c95a', 26 * s);
+            line(-12 * s, -12 * s, -40 * s, up * s, '#19c95a', 9 * s); line(12 * s, -12 * s, 40 * s, up * s, '#19c95a', 9 * s);
+            dot(-42 * s, up * s, 8 * s, '#fff'); dot(42 * s, up * s, 8 * s, '#fff');
+            dot(0, -30 * s, 12 * s, '#e0ac83'); dot(0, -36 * s, 10 * s, '#2a1a10');
+            c.fillStyle = '#063'; c.font = `bold ${14 * s}px sans-serif`; c.textAlign = 'center'; c.fillText('23', 0, 6 * s);
+            c.restore();
+            const stop = g && g.done && g.save;
+            const bx = stop ? x : (g ? .5 + (g.x - .5) * k : .5) * w;
+            const by = stop ? y : (g ? .9 + (g.y - .9) * k : .9) * h;
+            dot(bx, by, (13 - 5 * k) * s, '#fff'); dot(bx, by, (5 - 2 * k) * s, '#222');
+            if (g && k === 1) {
+                if (!g.done) { g.done = true; g.save ? pk.ataj++ : pk.goles++; updateIceProgress(); }
+                c.fillStyle = g.save ? '#7ee0ff' : '#ffe14d'; c.font = `900 ${28 * s}px sans-serif`; c.textAlign = 'center';
+                c.fillText(g.save ? '¡ATAJÓ!' : '¡GOOOL!', w / 2, h * .86);
+                if (age > 1.8) pk.shot = null;
             }
         }
-
         /* =========================================================================
            6. TEMA HACKER: TERMINAL DE CÓDIGO, ESQUELETO (3s) Y DERRUMBE CON NOMBRE
            ========================================================================= */
@@ -2693,6 +2615,7 @@
         const synthCtx = synthCanvas.getContext('2d');
         let fireworks = [];
         let fwParticles = [];
+        let kickAvg = 0, lastKick = 0;
 
         function resizeSynthwaveCanvas() {
             synthCanvas.width = synthCanvas.parentElement.clientWidth;
@@ -2700,6 +2623,7 @@
         }
 
         function spawnFirework(fromAudio = false, customX = null, customY = null) {
+            if (fireworks.length >= 3 || fwParticles.length > 160) return;
             const w = synthCanvas.width || 500;
             const h = synthCanvas.height || 240;
             const colors = ['#ff71ce', '#01cdfe', '#05ffa1', '#b967ff', '#fffb96'];
@@ -2782,8 +2706,8 @@
                 synthCtx.save();
                 synthCtx.globalAlpha = p.alpha;
                 synthCtx.fillStyle = p.color;
-                synthCtx.shadowBlur = 8;
-                synthCtx.shadowColor = p.color;
+                
+                
                 synthCtx.beginPath();
                 synthCtx.arc(p.x, p.y, 2.5, 0, Math.PI * 2);
                 synthCtx.fill();
@@ -2807,7 +2731,24 @@
             comicCtx.putImageData(temp, 0, 0);
         }
 
+        const comicPast = [], comicFuture = [];
+        const comicShot = () => comicCtx.getImageData(0, 0, comicCanvas.width || 1, comicCanvas.height || 1);
+        function saveComic() { comicPast.push(comicShot()); if (comicPast.length > 30) comicPast.shift(); comicFuture.length = 0; }
+        function stepComic(dir) {
+            const from = dir < 0 ? comicPast : comicFuture, to = dir < 0 ? comicFuture : comicPast;
+            if (!from.length) return;
+            to.push(comicShot());
+            comicCtx.clearRect(0, 0, comicCanvas.width, comicCanvas.height);
+            comicCtx.putImageData(from.pop(), 0, 0);
+        }
+        document.addEventListener('keydown', (e) => {
+            if (currentTheme !== 'comic' || !(e.ctrlKey || e.metaKey)) return;
+            const k = e.key.toLowerCase();
+            if (k === 'z' || k === 'y') { e.preventDefault(); stepComic(k === 'z' ? -1 : 1); }
+        });
+
         function clearComicCanvas() {
+            saveComic();
             comicCtx.clearRect(0, 0, comicCanvas.width, comicCanvas.height);
         }
 
@@ -2823,6 +2764,7 @@
 
         function startComicDraw(e) {
             isDrawingComic = true;
+            saveComic();
             const pos = getComicCoords(e);
             lastComicX = pos.x;
             lastComicY = pos.y;
@@ -3163,5 +3105,14 @@
     </script>
     <script src="./deck-strip.js"></script>
     <script src="./dj.js"></script>
+<script>
+    (() => {
+        const m = ['     ##########','   ##############','  ################','  ################','  ##    ####    ##','  #      ##      #','  ##    ####    ##','  #######  #######','   #####    #####','    ############','    # ## ## ## #','     # ## ## ##'];
+        const code = 'angelnomas{01}</>;=';
+        let n = 0;
+        const el = document.getElementById('calavera');
+        if (el) el.textContent = m.map(r => r.replace(/#/g, () => code[n++ % code.length])).join('\n');
+    })();
+    </script>
 </body>
 </html>

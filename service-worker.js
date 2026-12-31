@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'mp3a-shell-v30';
-const ASSET_CACHE = 'mp3a-assets-v30';
+const SHELL_CACHE = 'mp3a-shell-v31';
+const ASSET_CACHE = 'mp3a-assets-v31';
 const APP_SCOPE = self.registration.scope;
 const APP_SHELL_URLS = [
     new URL('./', APP_SCOPE).href,
@@ -33,7 +33,8 @@ const APP_SHELL_URLS = [
 const OPTIONAL_SHELL_URLS = [
     new URL('./dj-hud.css', APP_SCOPE).href,
     new URL('./player-skins.css', APP_SCOPE).href,
-    new URL('./deck-strip.js', APP_SCOPE).href
+    new URL('./deck-strip.js', APP_SCOPE).href,
+    new URL('./rediseno.css', APP_SCOPE).href
 ];
 const EXTERNAL_ORIGINS = new Set([
     'https://cdn.tailwindcss.com',

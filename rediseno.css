@@ -1,0 +1,22 @@
+/* v6: estilo hardware realista (metal, tornillos, LEDs). Cómic conserva su pop-art. */
+body:not([class*="theme-"]){--m1:#34373c;--m2:#141518;--ac:#d7dde5;--tx:#eef1f4;--p-a:#e5e9ef;--p-b:#9aa3ae;--p-c:#6b737d;--p-line:#8b929b66;--p-corner:#c9ced6;--p-tick:#fff;--p-muted:#9aa1aa;--p-glow:#ffffff33;background:repeating-linear-gradient(90deg,#ffffff08 0 1px,transparent 1px 48px),repeating-linear-gradient(0deg,#ffffff08 0 1px,transparent 1px 48px),radial-gradient(circle at 50% 0,#33363c,#08090a 70%) fixed!important}
+body.theme-retro{--m1:#3b1d55;--m2:#170a2b;--ac:#ff4fa8;--tx:#ffeafc;--p-a:#ff4fa8;--p-b:#35e6e0;--p-c:#ffb35c;--p-line:#ff4fa888;--p-corner:#35e6e0;--p-tick:#ffb35c;--p-muted:#c9a8e0;--p-glow:#ff4fa855;background:radial-gradient(circle at 50% 38%,#ffd36e 0 9%,#ff6f91 9.3% 13%,transparent 30%),linear-gradient(#150a3a,#6b1f7a 30%,#f0568c 48%,#ff9a5c 55%,#17082e 55.3%) fixed!important}
+body.theme-futbool{--m1:#1f4634;--m2:#0b1d15;--ac:#7ee0ff;--tx:#effff6}
+body.theme-hacker{--m1:#142218;--m2:#050b07;--ac:#3dff7a;--tx:#d8ffe4}
+body.theme-synthwave{--m1:#2a1447;--m2:#0e0620;--ac:#ff71ce;--tx:#fbeaff}
+body:not(.theme-comic) .theme-card{
+ background:radial-gradient(circle at 10px 10px,#c9ccd1 0 2px,#4a4d52 3.5px,transparent 4.5px),radial-gradient(circle at calc(100% - 10px) 10px,#c9ccd1 0 2px,#4a4d52 3.5px,transparent 4.5px),radial-gradient(circle at 10px calc(100% - 10px),#c9ccd1 0 2px,#4a4d52 3.5px,transparent 4.5px),radial-gradient(circle at calc(100% - 10px) calc(100% - 10px),#c9ccd1 0 2px,#4a4d52 3.5px,transparent 4.5px),repeating-linear-gradient(90deg,#ffffff06 0 1px,transparent 1px 3px),linear-gradient(170deg,var(--m1),var(--m2))!important;
+ color:var(--tx);border:1px solid #000!important;border-radius:14px!important;backdrop-filter:none!important;
+ box-shadow:inset 0 1px 0 #ffffff30,inset 0 -2px 0 #000a,0 10px 24px #000a!important}
+body:not(.theme-comic) #app-main button{border-radius:7px;box-shadow:inset 0 1px 0 #ffffff40,0 3px 0 #000b,0 4px 8px #0007}
+body:not(.theme-comic) #app-main button:active{transform:translateY(2px);box-shadow:inset 0 2px 5px #000a}
+body:not(.theme-comic) #app-main input:not([type=range]):not([type=color]),body:not(.theme-comic) #app-main select{background:#07080a!important;border:1px solid #000!important;box-shadow:inset 0 2px 6px #000,0 1px 0 #ffffff22;color:var(--tx)}
+#visualizer-canvas{background:#050607;border-radius:8px;box-shadow:inset 0 0 0 2px #000,inset 0 3px 14px #000}
+body button:focus-visible,body a:focus-visible{outline:2px solid #fff;outline-offset:2px}
+#app-main .deck-strip{margin:0;width:100%}
+body.mobile-view-themes #deck-strip{display:none}
+@media(min-width:1024px){body.mobile-view-themes #deck-strip{display:block}}
+.firma{display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;background:#0b0c0e;border:1px solid #555b63;border-radius:10px;padding:12px;box-shadow:inset 0 3px 12px #000}
+.firma pre{font:700 7px/7px monospace;color:#b9c0c9;margin:0}
+.firma b{display:block;font:700 18px monospace;color:#cfd5dd;letter-spacing:.08em}
+.firma a{display:inline-block;margin:6px 4px 0;padding:6px 10px;border:1px solid #6b727b;border-radius:6px;color:#e6e9ee;font-size:12px}
