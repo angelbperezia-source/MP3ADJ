@@ -1,0 +1,32 @@
+MP3 A — REPRODUCTOR NORMAL Y CELULAR · DISEÑOS NUEVOS POR TEMA
+
+ARCHIVOS
+  player-skins.css   NUEVO: diseño de los 6 temas (marcos con esquinas, botones brillantes, tipografías, barra inferior...).
+  deck-strip.js      NUEVO: la consola DJ viva (jog, vúmetros LED, 2 pantallas y 6 perillas que funcionan).
+  index.html         el tuyo con estos cambios mínimos:
+                       - 2 links de estilos: dj-hud.css (del rediseño anterior del modo DJ) y player-skins.css
+                       - id="library-card" y id="library-search-wrap" en la biblioteca
+                       - <section id="deck-strip"> después del <main> y <script src="./deck-strip.js">
+                       - corrección de un error del visualizador (roundRect con radio negativo)
+  service-worker.js  el tuyo (v28) -> v30. Los archivos nuevos se guardan sin cancelar la instalación si alguno falta.
+Después de subir: Ctrl + F5 (si la app está instalada, ciérrala del todo y ábrela de nuevo).
+
+LA CONSOLA DJ (abajo de la pantalla; en Música, Visualizaciones y Temas)
+  GAIN    = volumen (el mismo slider de la app)
+  LOW / MID / HIGH = ecualizador de 3 bandas de verdad (graves 200 Hz, medios 1 kHz, agudos 4 kHz), de -12 a +12 dB
+  FILTER  = al girar a la izquierda, pasa-bajos (apaga agudos); a la derecha, pasa-altos (apaga graves)
+  SPEED   = velocidad de reproducción (0.5x a 1.5x)
+  JOG     = arrástralo en círculo para adelantar o atrasar la canción; toca el centro para play/pausa
+  Perillas: arrastra arriba/abajo, flechas del teclado, doble clic = valor inicial. EQ y filtro se guardan.
+  Vúmetros: ALL = nivel general, LOW = graves. Pantalla izquierda = onda en vivo, derecha = espectro.
+  Nota: el ecualizador va DESPUÉS del analizador, así que el visualizador sigue mostrando el sonido original.
+
+QUÉ CAMBIA EN CADA TEMA
+  Oscuro: azul/violeta moderno · Retro: pixel 8-bit con cabina arcade en la pestaña Temas y consola pixelada ·
+  Futbool: cancha con rayas y consola verde · Hacker: HUD verde con esquinas cortadas y tipografía de terminal ·
+  Synthwave: neón violeta/rosa/cian (como tu captura) · Cómic: pop-art amarillo con bordes negros y sombras duras.
+  El selector de temas muestra cada tema con su propio color, como en tu captura.
+
+NO INCLUYE (todavía)
+  - Modo día/noche del reproductor normal (solo existe en el modo DJ).
+  - El reproductor móvil DENTRO del modo DJ (djx-mobile-player): no se tocó en esta entrega.

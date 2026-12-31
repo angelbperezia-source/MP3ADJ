@@ -1,0 +1,38 @@
+MP3 A — MODO DJ · DISEÑO HUD (basado en "MP3 A STUDIO // HACKER_OS_v4.2")
+
+ARCHIVOS
+  dj.js              NUEVO (reemplaza al tuyo): toda la interfaz del modo DJ con la estructura del diseño nuevo,
+                     conectada al motor real (mezcla, EQ, FX, cola, géneros, asistente, grabación MP3...).
+  dj-hud.css         NUEVO (archivo que no existía): estilos del diseño para los 6 temas, de día y de noche.
+  index.html         el tuyo con UNA línea agregada: <link rel="stylesheet" href="./dj-hud.css"> (después de dj-skins-art.css).
+  service-worker.js  el tuyo (v28) con dj-hud.css en el precache, versión v29.
+NO CAMBIAN: dj.css, dj-skins.css, dj-skins-art.css, app.js, lame.min.js, dj-mp3-encoder-worker.js, dj_server.py, la carpeta skins/ y las imágenes.
+Después de subir: recarga con Ctrl + F5 (si la app estaba instalada, ciérrala del todo y ábrela de nuevo).
+
+LA ESTRUCTURA (igual en todos los temas)
+  1. Cabecera: título, estado del motor Python, XF, LINK, y los botones SET / AUTO / REC / VISUAL / LIB / ? / tema / cerrar.
+  2. Barra del set (aparece cuando el set está andando): AHORA / SIGUE / mezcla en...
+  3. Telemetría: SYS_STATUS, SYS_CLOCK, CORE_BPM, MASTER_GAIN, SET_MODE, GENRE_NOW | radar central |
+     AUDIO_NODE, BUFFER_LAT, DECK_A_BPM, DECK_B_BPM, TRANSITION, ASSISTANT, más la mini-onda de cada deck (clic = saltar).
+  4. Consola: DECK A | MIXER | DECK B. Mixer con EQ (HI/MID/LOW), FILTER y GAIN por canal, vúmetros LED, ECO/REVERB,
+     FX_AMOUNT, MASTER, crossfader, curva, duración y botones A→B / B→A.
+  5. Onda ampliada doble de los dos decks (arrastra para mover la canción).
+  6. Abajo: COLA (tabla) y BIBLIOTECA (árbol de géneros + tabla). Pestaña GENRES con el asistente, la ruta y las tarjetas.
+
+TODO ES REAL (no simulado)
+  Reloj del set, BPM del núcleo (según el crossfader), ganancia master en dB, estado del audio, latencia del buffer,
+  BPM efectivo de cada deck (con el pitch), estado de cada deck (PLAYING/PAUSED/CUE_LOCK/LOOPING...), radar que gira al compás
+  de la canción que suena y late con los graves, vúmetros LED por canal y master, tamaño y duración en las tablas.
+  El árbol de directorios de la biblioteca son tus GÉNEROS (clic para filtrar).
+
+CAMBIOS QUE NOTARÁS
+  - Las perillas pasaron a sliders (como en el diseño). Doble clic en cualquier slider = valor inicial.
+  - LOOP_ARRAY: un botón enciende/apaga el bucle (usa el último tamaño); los números 1/2/4/8 eligen el tamaño; EXIT sale.
+  - El radar por deck se reemplazó por el radar central del diseño.
+  - Celular (pantalla chica + táctil): sigue tu reproductor móvil; el botón "Biblioteca" abre la cola y la biblioteca del diseño nuevo.
+  - Tabletas y pantallas medianas: el diseño se apila en una columna, como en el prototipo.
+
+DÍA / NOCHE POR TEMA (botón del engranaje)
+  Oscuro, Retro (madera naranja/turquesa de noche · crema y cobre de día), Futbool, Hacker (verde/cian de noche ·
+  blanco, negro y verde de día), Synthwave (neón de noche · lila pastel de día) y Cómic (pop-art).
+  Retro, Oscuro y Synthwave de noche siguen usando tus imágenes de la carpeta skins/.

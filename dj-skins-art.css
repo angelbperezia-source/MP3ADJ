@@ -1,0 +1,133 @@
+/* ==========================================================================
+   MP3 A — MODO DJ · capa de arte (se carga DESPUÉS de dj-skins.css)
+   Usa los recortes de ./skins/ en Oscuro, Retro y Synthwave y corrige
+   Futbool (noche), Cómic (legibilidad) y Hacker (día).
+   ========================================================================== */
+
+/* ---------- Capa común: Oscuro, Retro y Synthwave usan sus imágenes ---------- */
+body #dj-mode:is([data-skin=default],[data-skin=retro],[data-skin=synthwave]):not([data-mode=light]) {
+    background: linear-gradient(rgba(var(--ov), .38), rgba(var(--ov), .62)), var(--a-bg) center / cover no-repeat, rgb(var(--ov));
+
+    & .djx-deck { background: rgba(var(--ov), .68); }
+    & .djx-platter { background: rgba(0, 0, 0, .22); }
+    & .djx-mixer {
+        background: linear-gradient(rgba(var(--ov), .26), rgba(var(--ov), .4)), var(--a-mix) center / 100% 100% no-repeat, rgb(var(--ov));
+    }
+    & .djx-strip, & .djx-master { background: rgba(0, 0, 0, .28); }
+    & .djx-pitch {
+        background: linear-gradient(rgba(var(--ov), .18), rgba(var(--ov), .18)), var(--a-pitch) center / auto 100% no-repeat;
+    }
+    & .djx-library, & .djx-setbar {
+        background: linear-gradient(rgba(var(--ov), .5), rgba(var(--ov), .74)), var(--a-lib) center / cover no-repeat, rgb(var(--ov));
+    }
+}
+
+/* ---------- OSCURO ---------- */
+body #dj-mode[data-skin=default]:not([data-mode=light]) {
+    --ov: 10, 13, 18;
+    --a-bg: url('./skins/oscuro-fondo.webp');
+    --a-mix: url('./skins/oscuro-mixer.webp');
+    --a-pitch: url('./skins/oscuro-volumen.webp');
+    --a-lib: url('./skins/oscuro-inferior.webp');
+}
+
+/* ---------- RETRO (madera, naranja y turquesa) ---------- */
+body #dj-mode[data-skin=retro]:not([data-mode=light]) {
+    --ov: 24, 25, 30;
+    --a-bg: url('./skins/retro-skin.webp');
+    --a-mix: url('./skins/retro-mixer.webp');
+    --a-pitch: url('./skins/retro-volumen.webp');
+    --a-lib: url('./skins/retro-biblioteca.webp');
+    --k-a: #e8742a; --k-b: #2fb5a8; --k-on-a: #1a0c02; --k-on-b: #04201d;
+    --k-edge: #8a7248; --k-text: #eadfc8; --k-needle: #e8742a;
+    --k-glow: rgba(232, 116, 42, .32); --k-glow-b: rgba(47, 181, 168, .32);
+    --wood: #5a3a22;
+
+    & .djx-deck, & .djx-mixer, & .djx-library { position: relative; }
+    & .djx-deck::before, & .djx-mixer::before, & .djx-library::before {
+        content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none;
+        background:
+            linear-gradient(135deg, var(--wood) 0 50%, transparent 50%) left top / 26px 26px no-repeat,
+            linear-gradient(225deg, var(--wood) 0 50%, transparent 50%) right top / 26px 26px no-repeat,
+            linear-gradient(45deg, var(--wood) 0 50%, transparent 50%) left bottom / 26px 26px no-repeat,
+            linear-gradient(315deg, var(--wood) 0 50%, transparent 50%) right bottom / 26px 26px no-repeat;
+    }
+    & .djx-disc { background:
+        radial-gradient(circle, #14110c 0 3%, #e8742a 4% 22%, #5a3a22 23% 25%, transparent 26%),
+        repeating-radial-gradient(circle, #0a0a0a 0 2px, #1b1b1b 2px 3px); border-color: #8a7248; }
+    & #djx-deck-b .djx-disc { background:
+        radial-gradient(circle, #14110c 0 3%, #2fb5a8 4% 22%, #1d4b47 23% 25%, transparent 26%),
+        repeating-radial-gradient(circle, #0a0a0a 0 2px, #1b1b1b 2px 3px); }
+    & .djx-pad { border-color: var(--k-a); color: var(--k-a); }
+}
+
+/* ---------- SYNTHWAVE ---------- */
+body #dj-mode[data-skin=synthwave]:not([data-mode=light]) {
+    --ov: 18, 6, 40;
+    --a-bg: url('./skins/synthwave-skin.webp');
+    --a-mix: url('./skins/synthwave-mixer.webp');
+    --a-pitch: url('./skins/synthwave-volumen.webp');
+    --a-lib: url('./skins/synthwave-biblioteca.webp');
+
+    & .djx-library::after { display: none; }
+    & .djx-deck { border-color: #01cdfe; }
+    & #djx-deck-b { border-color: #ff71ce; }
+}
+
+/* ---------- FUTBOOL · noche: balón real y estadio ---------- */
+body #dj-mode[data-skin=futbool]:not([data-mode=light]) {
+    background:
+        radial-gradient(ellipse at 8% -8%, rgba(255, 255, 220, .22), transparent 38%),
+        radial-gradient(ellipse at 92% -8%, rgba(255, 255, 220, .22), transparent 38%),
+        radial-gradient(ellipse at 50% 120%, #1b4d2a, transparent 60%), #06120a;
+
+    & .djx-disc {
+        border: 0; background: url('./PelotaDJ.png') center / contain no-repeat; box-shadow: none;
+        filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .55)) drop-shadow(0 0 14px rgba(52, 211, 153, .5));
+    }
+    & .djx-disc::after { display: none; }
+    & #djx-deck-b .djx-disc { filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .55)) drop-shadow(0 0 14px rgba(253, 224, 71, .5)); }
+    & .djx-deck { background: linear-gradient(160deg, rgba(16, 26, 20, .92), rgba(6, 12, 9, .95)); }
+    & .djx-library, & .djx-setbar {
+        background:
+            linear-gradient(rgba(4, 16, 8, .58), rgba(4, 16, 8, .74)),
+            repeating-linear-gradient(90deg, #1f5a2e 0 70px, #246a35 70px 140px);
+        border-color: #fff;
+    }
+}
+
+/* ---------- CÓMIC · todo el texto legible sobre fondos claros ---------- */
+body #dj-mode[data-skin=comic]:not([data-mode=light]) {
+    & .djx-deck-head, & .djx-title, & .djx-artist, & .djx-read, & .djx-read small, & .djx-time,
+    & .djx-strip, & .djx-strip *, & .djx-master, & .djx-knob, & .djx-knob span, & .djx-xrow,
+    & .djx-side, & .djx-side h4, & .djx-details, & .djx-empty, & .djx-row, & .djx-qrow, & .djx-qinfo,
+    & .djx-setbar, & .djx-tab, & .djx-chip { color: #111; opacity: 1; text-shadow: none; }
+    & .djx-artist { opacity: .75; }
+    & .djx-tab.on, & .djx-chip:hover { color: #fff; background: #ef4444; border-color: #000; }
+    & .djx-title { font-family: 'Bangers', 'Inter', sans-serif; letter-spacing: .04em; font-size: 15px; }
+    & .djx-mixer .djx-knob-dial { background: radial-gradient(circle at 35% 30%, #fff3b0, #f59e0b); border-color: #000; }
+}
+
+/* ---------- HACKER · modo día (terminal clara) ---------- */
+body #dj-mode[data-skin=hacker][data-mode=light] {
+    --lh: #0a7a3f;
+    background: linear-gradient(#f0f8f3, #dcebe2);
+    color: #06301c;
+
+    & .djx-header { background: #f6fbf8; border-bottom: 1px solid var(--lh); }
+    & .djx-deck, & .djx-library, & .djx-setbar {
+        background: linear-gradient(rgba(10, 122, 63, .05) 1px, transparent 1px) 0 0 / 100% 4px, #f7fcf9;
+        border: 1px solid var(--lh); box-shadow: 0 0 0 1px rgba(10, 122, 63, .15);
+    }
+    & .djx-mixer { background: #e3f0e8; border: 1px solid var(--lh); }
+    & .djx-strip, & .djx-master { background: #f7fcf9; border: 1px solid rgba(10, 122, 63, .35); }
+    & .djx-deck-head { background: #e6f3ec; border-bottom: 1px solid rgba(10, 122, 63, .4); }
+    & .djx-platter { background: radial-gradient(circle, #d3ecdc, #eef7f1 70%); }
+    & .djx-title, & .djx-artist, & .djx-read, & .djx-knob span, & .djx-side h4, & .djx-details, & .djx-empty { color: #06301c; }
+    & .djx-tab.on, & .djx-chip:hover { background: var(--lh); color: #fff; }
+}
+
+/* En móvil las imágenes se simplifican */
+@media (max-width: 900px) {
+    body #dj-mode:is([data-skin=default],[data-skin=retro],[data-skin=synthwave]):not([data-mode=light]) .djx-pitch { background-image: none; }
+}

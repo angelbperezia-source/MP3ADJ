@@ -1,0 +1,152 @@
+/* ==========================================================================
+   MP3 A — MODO DJ · skins según los diseños (Hacker, Synthwave, Futbool, Cómic, Clásico)
+   Se carga DESPUÉS de dj.css. No toca el tema Oscuro ni el modo día.
+   ========================================================================== */
+
+/* ---------- Base común de los 5 skins ---------- */
+body #dj-mode:is([data-skin=hacker],[data-skin=synthwave],[data-skin=futbool],[data-skin=comic],[data-skin=retro]):not([data-mode=light]) {
+    font-family: var(--k-font, var(--font-main));
+    color: var(--k-text);
+    background: var(--k-bg);
+
+    & .djx-header { background: var(--k-head); border-bottom: var(--k-bw) solid var(--k-edge); box-shadow: var(--k-head-shadow, none); backdrop-filter: none; }
+    & .djx-brand b { font-family: var(--k-title-font, inherit); letter-spacing: var(--k-title-ls, 0); }
+    & .djx-deck, & .djx-mixer, & .djx-library, & .djx-setbar {
+        background: var(--k-panel); border: var(--k-bw) solid var(--k-edge);
+        border-radius: var(--k-r); box-shadow: var(--k-shadow); backdrop-filter: none;
+    }
+    & .djx-deck-head { background: var(--k-deck-head, transparent); border-bottom: 1px solid var(--k-edge); }
+    & .djx-badge { background: var(--k-a); color: var(--k-on-a, #000); border-radius: var(--k-r); }
+    & #djx-deck-b .djx-badge { background: var(--k-b); color: var(--k-on-b, #000); }
+    & .djx-platter { background: var(--k-platter); }
+    & .djx-disc { border: 6px solid var(--k-rim); box-shadow: 0 10px 30px rgba(0,0,0,.6), 0 0 26px var(--k-glow); }
+    & .djx-disc::after { background: var(--k-needle, #fff); box-shadow: 0 0 8px var(--k-needle, #fff); }
+    & .djx-deck.is-playing { border-color: var(--k-a); box-shadow: var(--k-shadow), 0 0 24px var(--k-glow); }
+    & #djx-deck-b.is-playing { border-color: var(--k-b); box-shadow: var(--k-shadow), 0 0 24px var(--k-glow-b, var(--k-glow)); }
+    & .djx-strip, & .djx-master { background: var(--k-inset); border: 1px solid var(--k-edge); border-radius: var(--k-r); }
+    & .djx-btn, & .djx-mini, & .djx-tbtn, & .djx-pad, & .djx-select, & .djx-input, & .djx-tab, & .djx-chip {
+        background: var(--k-btn); border: var(--k-bw-s, 1px) solid var(--k-edge); border-radius: var(--k-r-s);
+        color: var(--k-text); font-family: inherit;
+    }
+    & .djx-btn:hover, & .djx-tbtn:hover, & .djx-pad:hover, & .djx-tab.on, & .djx-chip:hover { background: var(--k-a); color: var(--k-on-a, #000); border-color: var(--k-a); }
+    & .djx-knob-dial { border: 2px solid var(--k-edge); background: var(--k-knob); box-shadow: 0 2px 6px rgba(0,0,0,.5); }
+    & .djx-row, & .djx-qrow { border-bottom: 1px solid var(--k-line); border-radius: 0; }
+    & .djx-row:hover, & .djx-qrow:hover { background: var(--k-row-hover); }
+    & .djx-vu { background: var(--k-inset); }
+}
+
+/* ---------- HACKER · SYSTEM_ROOT (HUD cian/verde) ---------- */
+body #dj-mode[data-skin=hacker]:not([data-mode=light]) {
+    --k-font: 'Fira Code', ui-monospace, monospace; --k-title-font: 'Fira Code', monospace; --k-title-ls: .08em;
+    --k-text: #c9ffe0; --k-bg: #04090c; --k-head: rgba(4,14,16,.95); --k-edge: rgba(0,255,150,.45);
+    --k-panel: linear-gradient(160deg, #07181b, #030a0c); --k-bw: 1px; --k-r: 3px; --k-r-s: 2px;
+    --k-shadow: 0 0 18px rgba(0,255,150,.08), inset 0 0 26px rgba(0,255,150,.03);
+    --k-a: #00ff88; --k-b: #19c6ff; --k-glow: rgba(0,255,136,.28); --k-glow-b: rgba(25,198,255,.3);
+    --k-platter: radial-gradient(circle, rgba(0,255,136,.1), transparent 65%), #040d10;
+    --k-rim: #0c1f22; --k-inset: rgba(0,20,22,.8); --k-btn: rgba(0,255,150,.06); --k-knob: radial-gradient(circle at 35% 30%, #3a5a5c, #0a1618);
+    --k-line: rgba(0,255,150,.12); --k-row-hover: rgba(0,255,150,.1);
+
+    & .djx-brand b::before { content: "[SYSTEM_ROOT: "; color: #00ff88; }
+    & .djx-brand b::after { content: " // HACKER_OS]"; color: #19c6ff; }
+    & .djx-deck, & .djx-mixer, & .djx-library { background-image: linear-gradient(rgba(0,255,150,.035) 1px, transparent 1px); background-size: 100% 4px; }
+    & .djx-deck::before, & .djx-mixer::before { content: ""; position: absolute; inset: 4px; border: 1px solid transparent; z-index: 3; pointer-events: none;
+        border-image: linear-gradient(135deg, #00ff88 0 8px, transparent 8px calc(100% - 8px), #19c6ff calc(100% - 8px)) 1; }
+    & .djx-deck-head::before { content: "//"; color: var(--k-a); margin-right: 2px; }
+    & #djx-deck-b .djx-disc { background:
+        radial-gradient(circle, #19c6ff 0 7%, #04141a 8% 19%, transparent 20%),
+        repeating-radial-gradient(circle, rgba(25,198,255,.25) 0 2px, rgba(0,0,0,.4) 2px 12px); box-shadow: 0 10px 34px rgba(0,0,0,.65), 0 0 28px rgba(25,198,255,.3); }
+    & .djx-title, & .djx-read b { text-transform: uppercase; }
+}
+
+/* ---------- SYNTHWAVE · neón retro-futurista ---------- */
+body #dj-mode[data-skin=synthwave]:not([data-mode=light]) {
+    --k-font: 'Quicksand', 'Inter', sans-serif; --k-title-font: 'Orbitron', sans-serif; --k-title-ls: .06em;
+    --k-text: #f3e8ff; --k-head: rgba(20,6,44,.9); --k-edge: #01cdfe; --k-panel: linear-gradient(160deg, rgba(34,14,66,.92), rgba(14,6,34,.95));
+    --k-bg: linear-gradient(180deg, #12052b 0%, #2a0b4d 55%, #12052b 100%); --k-bw: 2px; --k-r: 10px; --k-r-s: 6px;
+    --k-shadow: 0 0 14px rgba(1,205,254,.35), inset 0 0 18px rgba(255,113,206,.08);
+    --k-a: #01cdfe; --k-b: #ff71ce; --k-glow: rgba(1,205,254,.4); --k-glow-b: rgba(255,113,206,.45);
+    --k-platter: radial-gradient(circle, rgba(255,113,206,.14), transparent 65%), #120628;
+    --k-rim: #1d0b3f; --k-inset: rgba(8,3,22,.7); --k-btn: rgba(1,205,254,.08); --k-knob: radial-gradient(circle at 35% 30%, #6b5a9a, #1a0b3a);
+    --k-line: rgba(255,113,206,.15); --k-row-hover: rgba(255,113,206,.14); --k-on-b: #1a0033;
+
+    & .djx-brand b { background: linear-gradient(90deg, #01cdfe, #ff71ce); -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: none; }
+    & .djx-header { box-shadow: 0 2px 18px rgba(255,113,206,.4); }
+    & #djx-deck-b { border-color: #ff71ce; box-shadow: 0 0 14px rgba(255,113,206,.4); }
+    & .djx-disc { background:
+        radial-gradient(circle, #1a0b3a 0 5%, #ff71ce 6% 22%, #120628 23% 25%, transparent 26%),
+        conic-gradient(from 0deg, #01cdfe, #b967ff, #ff71ce, #01cdfe); filter: saturate(1.1); }
+    & #djx-deck-b .djx-disc { background:
+        radial-gradient(circle, #1a0b3a 0 5%, #01cdfe 6% 22%, #120628 23% 25%, transparent 26%),
+        conic-gradient(from 90deg, #ff71ce, #b967ff, #01cdfe, #ff71ce); }
+    & .djx-library::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 40%; pointer-events: none; opacity: .18;
+        background: linear-gradient(transparent 0 94%, #ff71ce 94%) 0 0/100% 14px, linear-gradient(90deg, transparent 0 94%, #01cdfe 94%) 0 0/28px 100%; }
+}
+
+/* ---------- FUTBOOL · estadio ---------- */
+body #dj-mode[data-skin=futbool]:not([data-mode=light]) {
+    --k-title-font: 'Bangers', 'Inter', sans-serif; --k-title-ls: .08em; --k-text: #f4fff6;
+    --k-bg: radial-gradient(ellipse at 50% -10%, #2f5f3a 0%, #0c2414 55%, #050f09 100%); --k-head: linear-gradient(180deg, #123a21, #08190f);
+    --k-edge: rgba(255,255,255,.28); --k-panel: linear-gradient(160deg, #1b2420, #0b110e); --k-bw: 2px; --k-r: 8px; --k-r-s: 5px;
+    --k-shadow: 0 8px 24px rgba(0,0,0,.55); --k-a: #34d399; --k-b: #fde047; --k-glow: rgba(52,211,153,.45); --k-glow-b: rgba(253,224,71,.45);
+    --k-platter: radial-gradient(circle, rgba(255,255,255,.08), transparent 65%), #101814; --k-rim: #1c3d28;
+    --k-inset: rgba(0,0,0,.35); --k-btn: rgba(255,255,255,.07); --k-knob: radial-gradient(circle at 35% 30%, #7c8a80, #151b17);
+    --k-line: rgba(255,255,255,.1); --k-row-hover: rgba(52,211,153,.16);
+
+    & .djx-mixer { background:
+        linear-gradient(90deg, transparent calc(50% - 1px), rgba(255,255,255,.55) 0 calc(50% + 1px), transparent 0),
+        radial-gradient(circle at 50% 50%, transparent 0 17%, rgba(255,255,255,.55) 17% calc(17% + 2px), transparent calc(17% + 2px)),
+        repeating-linear-gradient(0deg, #2f7d3d 0 34px, #388a47 34px 68px); border-color: #fff; }
+    & .djx-strip, & .djx-master { background: rgba(0,0,0,.4); }
+    & .djx-disc { background:
+        radial-gradient(circle at 50% 50%, #111 0 12%, transparent 13%), radial-gradient(circle at 50% 9%, #111 0 9%, transparent 10%),
+        radial-gradient(circle at 90% 38%, #111 0 9%, transparent 10%), radial-gradient(circle at 76% 88%, #111 0 9%, transparent 10%),
+        radial-gradient(circle at 24% 88%, #111 0 9%, transparent 10%), radial-gradient(circle at 10% 38%, #111 0 9%, transparent 10%),
+        radial-gradient(circle, #fff 0 62%, #dcdcdc 100%); }
+    & #djx-deck-b { --k-a: #fde047; --k-on-a: #000; }
+    & #djx-deck-b .djx-disc { border-color: #5c4b00; }
+}
+
+/* ---------- CÓMIC · pop-art ---------- */
+body #dj-mode[data-skin=comic]:not([data-mode=light]) {
+    --k-font: 'Quicksand', 'Inter', sans-serif; --k-title-font: 'Bangers', 'Inter', sans-serif; --k-title-ls: .05em; --k-text: #111;
+    --k-bg: radial-gradient(#0f172a 1.2px, transparent 1.4px) 0 0/10px 10px, #f6efdc; --k-head: linear-gradient(90deg, #22b8ff, #ffd93b 50%, #ff4f8b);
+    --k-edge: #000; --k-bw: 3px; --k-bw-s: 2px; --k-r: 4px; --k-r-s: 3px; --k-panel: #ffd93b; --k-shadow: 5px 5px 0 #000;
+    --k-a: #22b8ff; --k-b: #ff4f8b; --k-glow: rgba(0,0,0,0); --k-rim: #000; --k-platter: radial-gradient(#0003 1px, transparent 1.4px) 0 0/6px 6px, #f7c61f;
+    --k-inset: #fff7d6; --k-btn: #fff; --k-knob: radial-gradient(circle at 35% 30%, #666, #111); --k-line: #0002; --k-row-hover: #22b8ff33; --k-needle: #ef4444;
+    --k-deck-head: #fff7d6; --k-head-shadow: 0 4px 0 #000;
+
+    & .djx-brand b { color: #000; -webkit-text-stroke: 1px #fff; font-size: 20px; }
+    & .djx-brand small, & .djx-tbtn { color: #000; }
+    & .djx-mixer { background: linear-gradient(90deg, #22b8ff 0 22%, #ff9f1c 22% 78%, #ff4f8b 78%); }
+    & .djx-library, & .djx-setbar { background: #f6efdc; }
+    & .djx-strip, & .djx-master { background: #fff7d6cc; border-width: 2px; }
+    & .djx-disc { border: 5px solid #000; background:
+        radial-gradient(circle, #000 0 3%, #ffd93b 4% 16%, #ef4444 17% 24%, transparent 25%), repeating-radial-gradient(circle, #111 0 2px, #2b2b2b 2px 4px); box-shadow: 4px 4px 0 #000; }
+    & .djx-deck-head::after { content: "POW!"; font: 900 11px 'Bangers', sans-serif; color: #ef4444; transform: rotate(-6deg); }
+    & .djx-btn:hover, & .djx-tbtn:hover, & .djx-pad:hover { transform: translate(-1px,-1px); box-shadow: 3px 3px 0 #000; }
+}
+
+/* ---------- CLÁSICO (Retro) · estudio tradicional negro y dorado ---------- */
+body #dj-mode[data-skin=retro]:not([data-mode=light]) {
+    --k-font: 'Inter', sans-serif; --k-title-font: 'Inter', sans-serif; --k-title-ls: .1em; --k-text: #ece4d2;
+    --k-bg: #131313; --k-head: linear-gradient(180deg, #2a2a2a, #161616); --k-edge: #3a3835; --k-bw: 1px; --k-r: 6px; --k-r-s: 3px;
+    --k-panel: repeating-linear-gradient(90deg, rgba(255,255,255,.012) 0 1px, transparent 1px 3px), linear-gradient(160deg, #262626, #151515);
+    --k-shadow: 0 10px 26px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.06); --k-a: #d8ad67; --k-b: #d8ad67; --k-glow: rgba(216,173,103,.28);
+    --k-platter: radial-gradient(circle, #2a2a2a, #101010 70%); --k-rim: #1b1b1b; --k-inset: rgba(0,0,0,.35); --k-btn: linear-gradient(#333, #1d1d1d);
+    --k-knob: radial-gradient(circle at 35% 30%, #8d8a83, #1c1c1c); --k-line: rgba(255,255,255,.07); --k-row-hover: rgba(216,173,103,.14); --k-needle: #d8ad67;
+
+    & .djx-header { font-variant: all-small-caps; }
+    & .djx-disc { border: 7px solid #bfbfbf; background:
+        radial-gradient(circle, #14110c 0 3%, #c9a35b 4% 22%, #5a4526 23% 25%, transparent 26%),
+        repeating-radial-gradient(circle, #0a0a0a 0 2px, #1b1b1b 2px 3px); box-shadow: 0 12px 34px rgba(0,0,0,.7), 0 0 0 3px #2b2b2b; }
+    & #djx-deck-b .djx-disc { background:
+        radial-gradient(circle, #14110c 0 3%, #e0c98f 4% 22%, #6a5330 23% 25%, transparent 26%),
+        repeating-radial-gradient(circle, #0a0a0a 0 2px, #1b1b1b 2px 3px); }
+    & .djx-pad { border-color: #d8ad67; color: #d8ad67; background: #1a1a1a; }
+    & .djx-badge { border-radius: 50%; background: radial-gradient(circle, #e8cf94, #9c7a3c); box-shadow: 0 0 0 2px #2b2b2b, 0 0 0 3px #d8ad67; }
+}
+
+/* Móvil: sin decoraciones pesadas */
+@media (max-width: 900px) {
+    body #dj-mode .djx-deck::before, body #dj-mode .djx-mixer::before, body #dj-mode .djx-library::after { display: none; }
+}
