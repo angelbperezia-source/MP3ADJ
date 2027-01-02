@@ -2149,6 +2149,84 @@ function drawRetroAlienShip(g, w, h, now) {
     g.restore();
 }
 
+function drawHudScene(g, w, h, now) {
+    const live = liveSide(), d = live && dj.decks[live], a = d && d.audio;
+    const on = !!(a && !a.paused && !a.ended);
+    const t = matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : now / 1000;
+    const bpm = (d && d.bpm) || 120;
+    const phase = on ? (((a.currentTime - (d.beatOffset || 0)) * bpm / 60) % 1 + 1) % 1 : (t / 2) % 1;
+    const kick = on ? Math.pow(1 - phase, 3) : 0, sp = on ? 1 : 0.3, skin = skinName();
+    const cx = w / 2, cy = h / 2, u = Math.min(w, h);
+    const box = (c, x, y, bw, bh) => { g.fillStyle = c; g.fillRect(x, y, bw, bh); };
+    const dot = (c, x, y, r) => { g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); };
+    const line = (c, lw, x1, y1, x2, y2) => { g.strokeStyle = c; g.lineWidth = lw; g.beginPath(); g.moveTo(x1, y1); g.lineTo(x2, y2); g.stroke(); };
+    const sky = (top, low) => { const gr = g.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, top); gr.addColorStop(1, low); box(gr, 0, 0, w, h); };
+    g.save();
+    if (skin === 'hacker') {            // lluvia de código
+        box('#020a04', 0, 0, w, h);
+        g.font = '10px monospace'; g.textAlign = 'center';
+        for (let x = 0, i = 0; x < w; x += 11, i++) {
+            const head = (t * sp * (50 + i * 37 % 60) + i * 53) % (h + 80);
+            for (let k = 0; k < 7; k++) {
+                g.fillStyle = k ? `rgba(61,255,122,${0.6 - k * 0.08})` : '#dfffe8';
+                g.fillText('01<>{}#$'[(i + k + Math.floor(t * 8)) % 8], x + 5, head - k * 11);
+            }
+        }
+    } else if (skin === 'synthwave') {  // sol y grilla neón
+        sky('#14062e', '#3a0f5e');
+        dot('#ff71ce', cx, h * 0.58, u * (0.3 + kick * 0.04));
+        for (let i = 0; i < 5; i++) box('#2a0b4a', 0, h * (0.46 + i * 0.03), w, 1 + i * 0.5);
+        box('#0d0420', 0, h * 0.58, w, h);
+        for (let i = 0; i < 7; i++) { const p = ((i + t * sp) % 7) / 7, y = h * 0.58 + p * p * h * 0.42; line('#01cdfe', 1, 0, y, w, y); }
+        for (let i = -6; i <= 6; i++) line('#b967ff', 1, cx + i * w * 0.03, h * 0.58, cx + i * w * 0.18, h);
+    } else if (skin === 'retro') {      // atardecer con palmeras
+        sky('#1b0a45', '#ff7a8a');
+        dot('#ffd36e', cx, h * 0.62, u * (0.22 + kick * 0.03));
+        box('#17114a', 0, h * 0.68, w, h);
+        for (let i = 0; i < 6; i++) box('#ff8fb0', cx - u * 0.25 + Math.sin(t * 3 + i) * 8, h * (0.71 + i * 0.05), u * 0.5 - i * 8, 2);
+        [[0.12, 1], [0.88, -1]].forEach(([px, dir]) => {
+            const x = w * px + Math.sin(t * 2) * 3 + kick * 4 * dir, y = h * 0.32;
+            line('#0b0620', 5, w * px, h, x, y);
+            for (let k = 0; k < 6; k++) line('#0b0620', 4, x, y, x + Math.cos(k * 1.05 + 0.3) * u * 0.2, y + Math.sin(k * 1.05 + 0.3) * u * 0.1 - 4);
+        });
+    } else if (skin === 'futbool') {    // pelota que pica en la cancha
+        for (let i = 0; i < 8; i++) box(i % 2 ? '#14602c' : '#187236', i * w / 8, 0, w / 8 + 1, h);
+        g.strokeStyle = '#ffffff99'; g.lineWidth = 2; g.strokeRect(4, 4, w - 8, h - 8);
+        g.beginPath(); g.arc(cx, cy, u * (0.25 + kick * 0.05), 0, 7); g.stroke();
+        line('#ffffff99', 2, cx, 4, cx, h - 4);
+        const x = w * 0.1 + Math.abs(((t * sp * 0.4) % 2) - 1) * w * 0.8, y = h * 0.82 - Math.abs(Math.sin(phase * Math.PI)) * h * 0.25;
+        dot('#0004', x, h * 0.88, u * 0.06); dot('#fff', x, y, u * 0.09);
+        g.translate(x, y); g.rotate(t * 4 * sp);
+        dot('#111', 0, 0, u * 0.032);
+        for (let k = 0; k < 5; k++) dot('#111', Math.cos(k * 1.26) * u * 0.07, Math.sin(k * 1.26) * u * 0.07, u * 0.016);
+    } else if (skin === 'comic') {      // estallido y onomatopeyas
+        box('#ffde21', 0, 0, w, h);
+        g.translate(cx, cy); g.rotate(t * 0.4 * sp);
+        g.fillStyle = '#ff9d00';
+        for (let k = 0; k < 12; k++) { g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, w, k * 0.524, k * 0.524 + 0.26); g.fill(); }
+        g.setTransform(g.getTransform().rotate(-t * 0.4 * sp * 180 / Math.PI));
+        if (on && phase < 0.4) {
+            const n = Math.floor(a.currentTime * bpm / 60);
+            g.font = `900 ${Math.round(h * (0.16 + kick * 0.08))}px Bangers, sans-serif`; g.textAlign = 'center';
+            g.fillStyle = '#e11d48'; g.strokeStyle = '#000'; g.lineWidth = 3;
+            const word = ['¡BOOM!', '¡POW!', '¡BAM!', '¡ZAS!'][n % 4], x = (n % 2 ? 1 : -1) * w * 0.26;
+            g.strokeText(word, x, h * 0.4); g.fillText(word, x, h * 0.4);
+        }
+    } else {                            // núcleo futurista gris
+        box('#0b0d10', 0, 0, w, h);
+        for (let k = 0; k < 3; k++) {
+            g.strokeStyle = ['#e5e9ef', '#9aa3ae', '#5b636d'][k]; g.lineWidth = 2;
+            const r = u * (0.24 + k * 0.1) + kick * 6, s = t * sp * (k % 2 ? -1.4 : 1) + k;
+            for (let j = 0; j < 3; j++) { g.beginPath(); g.arc(cx, cy, r, s + j * 2.09, s + j * 2.09 + 1.2); g.stroke(); }
+        }
+        for (let i = 0; i < 24; i++) {
+            const bh = 3 + (on ? Math.abs(Math.sin(t * 6 + i * 0.9)) * h * 0.1 + kick * h * 0.08 : 0);
+            box('#c9d1da55', i * w / 24 + 1, h - bh, w / 24 - 2, bh);
+        }
+    }
+    g.restore();
+}
+
 function drawHudRadar(now) {
     const cv = $('hud-radar');
     if (!cv || now - (dj.radT || 0) < 30) return;
@@ -2158,8 +2236,7 @@ function drawHudRadar(now) {
     const { g, width: w, height: h } = L, cx = w / 2, cy = h / 2, r = Math.min(w, h) * 0.44;
     const C = dj.hud || { a: '#00ff88', b: '#00d8ff' };
     g.clearRect(0, 0, w, h);
-    g.fillStyle = rgba(C.a, 0.08);
-    g.fillRect(0, 0, w, h);
+    drawHudScene(g, w, h, now);
 
     const live = liveSide(), deck = live && dj.decks[live], audio = deck && deck.audio;
     const duration = audio && Number.isFinite(audio.duration) ? audio.duration : 0;
@@ -2169,6 +2246,7 @@ function drawHudRadar(now) {
 
     g.textAlign = 'center';
     g.textBaseline = 'middle';
+    g.shadowColor = '#000'; g.shadowBlur = 7;
     g.font = `900 ${Math.round(h * 0.16)}px sans-serif`;
     g.fillStyle = C.text;
     g.fillText(showMix ? 'MIX' : dj.auto ? 'SIGUIENTE' : 'BAR', cx, h * 0.23);
@@ -2201,6 +2279,7 @@ function drawHudRadar(now) {
         g.fillStyle = i % 3 === 0 ? C.b : C.a;
         g.fillRect(8 + i * ((w - 16) / bars), h - 9 - bh, 4, bh);
     }
+    g.shadowBlur = 0;
 }
 
 function slideTo(key, v) {

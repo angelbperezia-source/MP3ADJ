@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'mp3a-shell-v37';
-const ASSET_CACHE = 'mp3a-assets-v37';
+const SHELL_CACHE = 'mp3a-shell-v38';
+const ASSET_CACHE = 'mp3a-assets-v38';
 const APP_SCOPE = self.registration.scope;
 const APP_SHELL_URLS = [
     new URL('./', APP_SCOPE).href,
