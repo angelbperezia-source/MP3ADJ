@@ -102,3 +102,21 @@ body.theme-comic #app-main #now-playing-card.theme-card::before,body.theme-comic
 #app-main #library-card{max-height:20rem}
 #app-main #visualizer-card.theme-card{padding:4px!important}
 @media(max-width:600px){body #app-main #now-playing-card.theme-card.theme-card.theme-card,body #app-main #library-card.theme-card.theme-card.theme-card,body #app-main #visualizer-card.theme-card.theme-card.theme-card{border-width:15px!important;border-image-width:15px!important}}
+
+/* Celular: medidas parejas */
+@media(max-width:640px){
+ html,body{overflow-x:hidden}
+ #app-main>section{gap:10px!important;min-width:0}
+ #app-main .theme-card,#app-main .deck-strip{width:100%;max-width:100%;margin-left:0!important;margin-right:0!important;box-sizing:border-box}
+ body #app-main #now-playing-card.theme-card.theme-card.theme-card,body #app-main #library-card.theme-card.theme-card.theme-card,body #app-main #visualizer-card.theme-card.theme-card.theme-card,body #app-main #deck-strip.deck-strip.deck-strip{border-width:12px!important;border-image-width:12px!important}
+ body.mobile-view-music #app-main #library-card.theme-card{max-height:calc(100dvh - 250px)}
+ #app-main .deck-strip .ds-jog::after{display:none}
+ #app-main .deck-strip .ds-knob{display:flex;flex-direction:column;align-items:center}
+ #app-main #primary-playback-controls{justify-content:center;align-items:center;gap:16px}
+ body #app-main #primary-playback-controls button{width:54px;height:54px;min-width:54px;padding:0!important;display:flex;align-items:center;justify-content:center}
+ body #app-main #primary-playback-controls #play-pause-btn{width:66px;height:66px;min-width:66px}
+ #app-main input[type=range]{min-height:28px}
+ #app-main #track-title{font-size:1rem}
+ .firma{flex-direction:column;text-align:center}
+ .firma a{min-height:40px;line-height:26px}
+}
