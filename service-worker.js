@@ -1,5 +1,5 @@
-const SHELL_CACHE = 'mp3a-shell-v34';
-const ASSET_CACHE = 'mp3a-assets-v34';
+const SHELL_CACHE = 'mp3a-shell-v36';
+const ASSET_CACHE = 'mp3a-assets-v36';
 const APP_SCOPE = self.registration.scope;
 const APP_SHELL_URLS = [
     new URL('./', APP_SCOPE).href,
@@ -10,24 +10,12 @@ const APP_SHELL_URLS = [
     new URL('./dj.css', APP_SCOPE).href,
     new URL('./dj-skins.css', APP_SCOPE).href,
     new URL('./dj-skins-art.css', APP_SCOPE).href,
-    new URL('./skins/oscuro-fondo.webp', APP_SCOPE).href,
-    new URL('./skins/oscuro-inferior.webp', APP_SCOPE).href,
-    new URL('./skins/oscuro-mixer.webp', APP_SCOPE).href,
-    new URL('./skins/oscuro-volumen.webp', APP_SCOPE).href,
-    new URL('./skins/retro-biblioteca.webp', APP_SCOPE).href,
-    new URL('./skins/retro-mixer.webp', APP_SCOPE).href,
-    new URL('./skins/retro-skin.webp', APP_SCOPE).href,
-    new URL('./skins/retro-volumen.webp', APP_SCOPE).href,
-    new URL('./skins/synthwave-biblioteca.webp', APP_SCOPE).href,
-    new URL('./skins/synthwave-mixer.webp', APP_SCOPE).href,
-    new URL('./skins/synthwave-skin.webp', APP_SCOPE).href,
-    new URL('./skins/synthwave-volumen.webp', APP_SCOPE).href,
     new URL('./lame.min.js', APP_SCOPE).href,
     new URL('./app-icon.svg', APP_SCOPE).href,
     new URL('./app-icon-180.png', APP_SCOPE).href,
     new URL('./app-icon-192.png', APP_SCOPE).href,
     new URL('./app-icon-512.png', APP_SCOPE).href,
-    new URL('./ICONO NEW.jpg', APP_SCOPE).href
+    new URL('./app-icon-512.png', APP_SCOPE).href
 ];
 // Archivos nuevos: si alguno falta en el hosting, NO se cancela la instalación (solo se salta)
 const OPTIONAL_SHELL_URLS = [
@@ -35,6 +23,8 @@ const OPTIONAL_SHELL_URLS = [
     new URL('./player-skins.css', APP_SCOPE).href,
     new URL('./deck-strip.js', APP_SCOPE).href,
     new URL('./rediseno.css', APP_SCOPE).href,
+    new URL('./robot-habla.webp', APP_SCOPE).href,
+    new URL('./robot-baila.webp', APP_SCOPE).href,
     new URL('./comic-platillo.webp', APP_SCOPE).href,
     new URL('./comic-brazo.webp', APP_SCOPE).href,
     new URL('./comic-panel.webp', APP_SCOPE).href,
@@ -151,7 +141,8 @@ async function preloadExternalAsset(url, cache) {
 self.addEventListener('install', event => {
     event.waitUntil((async () => {
         const shellCache = await caches.open(SHELL_CACHE);
-        await shellCache.addAll(APP_SHELL_URLS);
+        await shellCache.add(new URL('./index.html', APP_SCOPE).href);
+        await Promise.allSettled(APP_SHELL_URLS.map(url => shellCache.add(url)));
         await Promise.allSettled(OPTIONAL_SHELL_URLS.map(url => shellCache.add(url)));
 
         const assetCache = await caches.open(ASSET_CACHE);

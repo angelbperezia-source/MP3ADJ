@@ -33,15 +33,14 @@ body #dj-mode[data-skin=default]:not([data-mode=light]) {
 
 /* ---------- RETRO (madera, naranja y turquesa) ---------- */
 body #dj-mode[data-skin=retro]:not([data-mode=light]) {
-    --ov: 24, 25, 30;
+    --ov: 10, 14, 48;
     --a-bg: url('./skins/retro-skin.webp');
     --a-mix: url('./skins/retro-mixer.webp');
     --a-pitch: url('./skins/retro-volumen.webp');
     --a-lib: url('./skins/retro-biblioteca.webp');
-    --k-a: #e8742a; --k-b: #2fb5a8; --k-on-a: #1a0c02; --k-on-b: #04201d;
-    --k-edge: #8a7248; --k-text: #eadfc8; --k-needle: #e8742a;
-    --k-glow: rgba(232, 116, 42, .32); --k-glow-b: rgba(47, 181, 168, .32);
-    --wood: #5a3a22;
+    --k-a: #ff4fb8; --k-b: #42c7ff; --k-on-a: #080d2d; --k-on-b: #080d2d;
+    --k-edge: #42c7ff; --k-text: #f7f2ff; --k-needle: #42c7ff;
+    --k-glow: rgba(255, 79, 184, .38); --k-glow-b: rgba(66, 199, 255, .38);
 
     & .djx-deck, & .djx-mixer, & .djx-library { position: relative; }
     & .djx-deck::before, & .djx-mixer::before, & .djx-library::before {
@@ -53,8 +52,8 @@ body #dj-mode[data-skin=retro]:not([data-mode=light]) {
             linear-gradient(315deg, var(--wood) 0 50%, transparent 50%) right bottom / 26px 26px no-repeat;
     }
     & .djx-disc { background:
-        radial-gradient(circle, #14110c 0 3%, #e8742a 4% 22%, #5a3a22 23% 25%, transparent 26%),
-        repeating-radial-gradient(circle, #0a0a0a 0 2px, #1b1b1b 2px 3px); border-color: #8a7248; }
+        radial-gradient(circle, #080d2d 0 3%, #ff4fb8 4% 22%, #252d78 23% 25%, transparent 26%),
+        repeating-radial-gradient(circle, #0a0a0a 0 2px, #1b1b1b 2px 3px); border-color: #42c7ff; }
     & #djx-deck-b .djx-disc { background:
         radial-gradient(circle, #14110c 0 3%, #2fb5a8 4% 22%, #1d4b47 23% 25%, transparent 26%),
         repeating-radial-gradient(circle, #0a0a0a 0 2px, #1b1b1b 2px 3px); }

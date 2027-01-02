@@ -128,12 +128,12 @@ body #dj-mode[data-skin=comic]:not([data-mode=light]) {
 
 /* ---------- CLÁSICO (Retro) · estudio tradicional negro y dorado ---------- */
 body #dj-mode[data-skin=retro]:not([data-mode=light]) {
-    --k-font: 'Inter', sans-serif; --k-title-font: 'Inter', sans-serif; --k-title-ls: .1em; --k-text: #ece4d2;
-    --k-bg: #131313; --k-head: linear-gradient(180deg, #2a2a2a, #161616); --k-edge: #3a3835; --k-bw: 1px; --k-r: 6px; --k-r-s: 3px;
-    --k-panel: repeating-linear-gradient(90deg, rgba(255,255,255,.012) 0 1px, transparent 1px 3px), linear-gradient(160deg, #262626, #151515);
-    --k-shadow: 0 10px 26px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.06); --k-a: #d8ad67; --k-b: #d8ad67; --k-glow: rgba(216,173,103,.28);
-    --k-platter: radial-gradient(circle, #2a2a2a, #101010 70%); --k-rim: #1b1b1b; --k-inset: rgba(0,0,0,.35); --k-btn: linear-gradient(#333, #1d1d1d);
-    --k-knob: radial-gradient(circle at 35% 30%, #8d8a83, #1c1c1c); --k-line: rgba(255,255,255,.07); --k-row-hover: rgba(216,173,103,.14); --k-needle: #d8ad67;
+    --k-font: 'Inter', sans-serif; --k-title-font: 'Inter', sans-serif; --k-title-ls: .1em; --k-text: #f7f2ff;
+    --k-bg: radial-gradient(ellipse at 50% -10%, #20286f, #080d2d); --k-head: linear-gradient(180deg, #252d78, #10153f); --k-edge: #42c7ff; --k-bw: 1px; --k-r: 10px; --k-r-s: 6px;
+    --k-panel: linear-gradient(160deg, rgba(31,38,112,.96), rgba(10,14,48,.97));
+    --k-shadow: 0 10px 26px rgba(0,0,0,.6), 0 0 18px rgba(66,199,255,.12); --k-a: #ff4fb8; --k-b: #42c7ff; --k-glow: rgba(255,79,184,.38);
+    --k-platter: radial-gradient(circle, #252d78, #080d2d 70%); --k-rim: #252d78; --k-inset: rgba(8,13,45,.75); --k-btn: linear-gradient(#30398c, #14193f);
+    --k-knob: radial-gradient(circle at 35% 30%, #ff78c5, #252d78); --k-line: rgba(66,199,255,.14); --k-row-hover: rgba(255,79,184,.14); --k-needle: #42c7ff;
 
     & .djx-header { font-variant: all-small-caps; }
     & .djx-disc { border: 7px solid #bfbfbf; background:
@@ -142,8 +142,8 @@ body #dj-mode[data-skin=retro]:not([data-mode=light]) {
     & #djx-deck-b .djx-disc { background:
         radial-gradient(circle, #14110c 0 3%, #e0c98f 4% 22%, #6a5330 23% 25%, transparent 26%),
         repeating-radial-gradient(circle, #0a0a0a 0 2px, #1b1b1b 2px 3px); }
-    & .djx-pad { border-color: #d8ad67; color: #d8ad67; background: #1a1a1a; }
-    & .djx-badge { border-radius: 50%; background: radial-gradient(circle, #e8cf94, #9c7a3c); box-shadow: 0 0 0 2px #2b2b2b, 0 0 0 3px #d8ad67; }
+    & .djx-pad { border-color: #42c7ff; color: #42c7ff; background: #10153f; }
+    & .djx-badge { border-radius: 50%; background: radial-gradient(circle, #ff78c5, #252d78); box-shadow: 0 0 0 2px #080d2d, 0 0 0 3px #42c7ff; }
 }
 
 /* Móvil: sin decoraciones pesadas */

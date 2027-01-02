@@ -24,3 +24,8 @@ Alcance:
 - Oscuro, Retro, Futbool, Synthwave y Cómic quedan sin cambios funcionales.
 - Los efectos no alteran el DOM ni los estilos del resto de la aplicación.
 - La música y el motor DJ permanecen activos al abrir ROOT LAB.
+
+Nota de actualización pendiente:
+- El Modo DJ todavía busca imágenes viejas de una carpeta skins que no está
+  incluida en el repositorio. Los marcos nuevos también siguen pendientes
+  de aplicación completa en el Modo DJ.

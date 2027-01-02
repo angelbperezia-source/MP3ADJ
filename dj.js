@@ -139,7 +139,8 @@ const dj = {
     route: Array.isArray(prefs.route) && prefs.route.length ? prefs.route.filter(g => typeof g === 'string') : DEFAULT_ROUTE.slice(),
     preloadPromise: null, preloadTrack: null,
     accent: '#3b82f6', rec: null, selected: -1, lastCount: -1, analyzingAll: false, cancelAll: false, mLevel: 0, hold: null,
-    mobileSeeking: false, mobileTrack: null, mobileLastSide: null
+    mobileSeeking: false, mobileTrack: null, mobileLastSide: null,
+    barScore: 100, barCombo: 0, barLastMix: 0, barMixUntil: 0
 };
 
 /* ---------------------------------------------------------- audio graph */
@@ -721,6 +722,18 @@ async function startMix(from, to, secs = transSecs(), opts = {}) {
         }
         toast(`Mezclando ${U(from)} → ${U(to)} (${secs} s)`);
         const ok = await animateCross(to === 'b' ? 1 : 0, secs, sweep ? e => { setFilt(from, -0.97 * e); setFilt(to, 0.8 * (1 - e)); } : null);
+        if (ok) {
+            const fbpm = effBpm(f), tbpm = effBpm(t);
+            const bpmDiff = fbpm && tbpm ? Math.abs(fbpm - tbpm) : 99;
+            let score = 100 - bpmDiff * 8;
+            if (bpmDiff < 0.25) score += 8;
+            if (bpmDiff < 1) score += 4;
+            score = Math.round(clamp(score, 40, 100));
+            dj.barScore = score;
+            dj.barCombo = score >= 82 ? dj.barCombo + 1 : 0;
+            dj.barLastMix = performance.now();
+            dj.barMixUntil = dj.barLastMix + 3000;
+        }
         const pause = ok && (dj.auto || opts.pause);
         if (pause && f.audio) { f.audio.pause(); f.audio.currentTime = f.cue || 0; }
         if (pause) easePitchHome(t);
@@ -2078,6 +2091,64 @@ function updateHud(now) {
     hudPut('hud-sync', locked ? 'SYNC_LOCK' : playing.length === 2 ? 'FREE_RUN' : 'STANDBY');
 }
 
+function drawRetroAlienShip(g, w, h, now) {
+    g.save();
+    g.imageSmoothingEnabled = false;
+    g.scale(w / 150, h / 112);
+    g.fillStyle = '#080d2d';
+    g.fillRect(0, 0, 150, 112);
+    g.fillStyle = 'rgba(66,199,255,.10)';
+    for (let x = 5; x < 150; x += 12) g.fillRect(x, 0, 1, 112);
+    for (let y = 8; y < 112; y += 12) g.fillRect(0, y, 150, 1);
+
+    const phase = (now / 2200) % 1;
+    const hover = Math.round(Math.sin(phase * Math.PI * 2) * 3);
+    const travel = Math.round((phase < 0.5 ? phase * 2 : (1 - phase) * 2) * 12);
+    const cx = 74 + (phase < 0.5 ? -travel : travel);
+    const cy = 49 + hover;
+
+    g.fillStyle = '#252d78';
+    g.fillRect(cx - 28, cy - 2, 56, 10);
+    g.fillRect(cx - 20, cy - 8, 40, 6);
+    g.fillRect(cx - 12, cy - 14, 24, 6);
+    g.fillStyle = '#ff4fb8';
+    g.fillRect(cx - 32, cy + 2, 64, 5);
+    g.fillRect(cx - 24, cy - 10, 48, 4);
+    g.fillRect(cx - 16, cy - 16, 32, 4);
+    g.fillStyle = '#42c7ff';
+    g.fillRect(cx - 36, cy + 7, 72, 4);
+    g.fillRect(cx - 8, cy - 11, 16, 7);
+    g.fillStyle = '#d8efff';
+    g.fillRect(cx - 5, cy - 10, 10, 4);
+    g.fillRect(cx - 25, cy + 7, 8, 3);
+    g.fillRect(cx + 17, cy + 7, 8, 3);
+
+    const blink = Math.floor(phase * 8) % 2;
+    g.fillStyle = blink ? '#ff78c5' : '#42c7ff';
+    g.fillRect(cx - 27, cy + 1, 5, 5);
+    g.fillRect(cx + 22, cy + 1, 5, 5);
+    g.fillStyle = '#7d5cff';
+    g.fillRect(cx - 13, cy + 12, 26, 5);
+    g.fillRect(cx - 8, cy + 17, 16, 5);
+
+    g.fillStyle = '#42c7ff';
+    g.fillRect(cx - 2, cy + 22, 4, 8);
+    g.fillRect(cx - 5, cy + 30, 10, 4);
+    g.fillStyle = '#ff4fb8';
+    g.fillRect(cx - 1, cy + 34, 2, 5);
+
+    g.fillStyle = '#252d78';
+    g.fillRect(18, 91, 114, 4);
+    g.fillRect(14, 95, 122, 3);
+    g.fillStyle = '#42c7ff';
+    g.fillRect(22, 88, 18, 3);
+    g.fillRect(110, 88, 18, 3);
+    g.fillStyle = '#ff4fb8';
+    g.fillRect(8, 101, 35, 3);
+    g.fillRect(107, 101, 35, 3);
+    g.restore();
+}
+
 function drawHudRadar(now) {
     const cv = $('hud-radar');
     if (!cv || now - (dj.radT || 0) < 30) return;
@@ -2086,27 +2157,50 @@ function drawHudRadar(now) {
     if (!L) return;
     const { g, width: w, height: h } = L, cx = w / 2, cy = h / 2, r = Math.min(w, h) * 0.44;
     const C = dj.hud || { a: '#00ff88', b: '#00d8ff' };
-    g.lineWidth = 1; g.strokeStyle = rgba(C.a, 0.25);
-    for (let i = 1; i <= 3; i++) { g.beginPath(); g.arc(cx, cy, r * i / 3, 0, Math.PI * 2); g.stroke(); }
-    g.beginPath(); g.moveTo(cx - r, cy); g.lineTo(cx + r, cy); g.moveTo(cx, cy - r); g.lineTo(cx, cy + r); g.stroke();
-    const live = liveSide(), d = live && dj.decks[live];
-    let ang;
-    if (d && d.bpm && d.audio) {
-        const bar = 4 * 60 / effBpm(d) * (1 + d.pitch / 100);       // un giro por compás de 4 tiempos
-        ang = ((((d.audio.currentTime - d.beatOffset) % bar) + bar) % bar) / bar * Math.PI * 2 - Math.PI / 2;
-    } else ang = (now / (live ? 2400 : 6000)) % 1 * Math.PI * 2;
-    const gr = g.createLinearGradient(cx, cy, cx + Math.cos(ang) * r, cy + Math.sin(ang) * r);
-    gr.addColorStop(0, rgba(C.a, 0.05)); gr.addColorStop(1, rgba(C.a, 0.75));
-    g.fillStyle = gr; g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, r, ang - 0.55, ang); g.closePath(); g.fill();
-    g.strokeStyle = C.a; g.lineWidth = 1.5; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(ang) * r, cy + Math.sin(ang) * r); g.stroke();
-    const bass = dj.bgBass || 0;
-    if (bass > 0.08) { g.strokeStyle = rgba(C.b, Math.min(0.8, bass)); g.beginPath(); g.arc(cx, cy, r * (0.25 + bass * 0.65), 0, Math.PI * 2); g.stroke(); }
-    [['a', C.a, -0.45, -0.25], ['b', C.b, 0.4, 0.3]].forEach(([s, col, px, py]) => {
-        const dd = dj.decks[s], a = dd.audio;
-        if (!a || a.paused || a.ended) return;
-        g.fillStyle = col; g.shadowColor = col; g.shadowBlur = 8;
-        g.beginPath(); g.arc(cx + r * px, cy + r * py, 3 + dd.bass * 4, 0, Math.PI * 2); g.fill(); g.shadowBlur = 0;
-    });
+    g.clearRect(0, 0, w, h);
+    g.fillStyle = rgba(C.a, 0.08);
+    g.fillRect(0, 0, w, h);
+
+    const live = liveSide(), deck = live && dj.decks[live], audio = deck && deck.audio;
+    const duration = audio && Number.isFinite(audio.duration) ? audio.duration : 0;
+    const left = duration ? Math.max(0, (duration - audio.currentTime - transSecs()) / (audio.playbackRate || 1)) : 0;
+    const next = deck && deck.track ? nextInQueue(deck.track) : null;
+    const showMix = dj.mixing || now < dj.barMixUntil;
+
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    g.font = `900 ${Math.round(h * 0.16)}px sans-serif`;
+    g.fillStyle = C.text;
+    g.fillText(showMix ? 'MIX' : dj.auto ? 'SIGUIENTE' : 'BAR', cx, h * 0.23);
+
+    if (showMix) {
+        g.font = `900 ${Math.round(h * 0.32)}px monospace`;
+        g.fillStyle = dj.barScore >= 82 ? C.a : dj.barScore >= 65 ? C.b : '#ff397f';
+        g.fillText(String(dj.barScore).padStart(3, '0'), cx, h * 0.54);
+        g.font = `700 ${Math.round(h * 0.09)}px sans-serif`;
+        g.fillStyle = C.text;
+        g.fillText(dj.barCombo > 1 ? `COMBO ×${dj.barCombo}` : 'BUEN MIX', cx, h * 0.76);
+    } else {
+        g.font = `900 ${Math.round(h * 0.32)}px monospace`;
+        g.fillStyle = dj.auto && next ? C.a : C.b;
+        g.fillText(dj.auto && next ? fmt(Math.ceil(left)) : String(dj.barScore), cx, h * 0.54);
+        g.font = `700 ${Math.round(h * 0.085)}px sans-serif`;
+        g.fillStyle = C.text;
+        g.fillText(dj.auto && next ? 'PARA MEZCLAR' : `BAR ${dj.barScore}`, cx, h * 0.76);
+    }
+
+    const pulse = 0.25 + Math.sin(now / 180) * 0.12;
+    g.strokeStyle = rgba(C.a, 0.55 + pulse);
+    g.lineWidth = 2;
+    g.strokeRect(5, 5, w - 10, h - 10);
+
+    const bars = 10;
+    for (let i = 0; i < bars; i++) {
+        const meter = dj.mLevel * (0.55 + 0.45 * Math.sin(i * 1.7 + now / 220));
+        const bh = Math.max(3, Math.round(h * 0.06 * clamp(meter, 0.1, 1)));
+        g.fillStyle = i % 3 === 0 ? C.b : C.a;
+        g.fillRect(8 + i * ((w - 16) / bars), h - 9 - bh, 4, bh);
+    }
 }
 
 function slideTo(key, v) {
@@ -2410,7 +2504,7 @@ function buildUI() {
     dj.root = root;
     root.innerHTML = `
 <header class="sys-header hud-panel" id="djx-header">
-  <div class="sys-title"><img id="dj-brand-logo" class="sys-logo" src="./ICONO NEW.jpg" alt=""><span class="sys-name">MP3 A STUDIO</span><span class="sys-theme">// <span id="dj-theme-name">Oscuro</span></span></div>
+  <div class="sys-title"><img id="dj-brand-logo" class="sys-logo" src="./app-icon-512.png" alt=""><span class="sys-name">MP3 A STUDIO</span><span class="sys-theme">// <span id="dj-theme-name">Oscuro</span></span></div>
   <div class="sys-meta">
     <span id="djx-engine-status" class="djx-engine-status">Comprobando Python</span>
     <span id="hdr-xf-readout">XF: 50 / 50</span>
@@ -2498,7 +2592,7 @@ function buildUI() {
         <canvas class="wave-canvas" id="djx-ov-a"></canvas>
       </div>
     </div>
-    <div class="hud-panel radar-panel"><canvas id="hud-radar"></canvas><div class="radar-caption">NODE_RADAR // <span id="hud-sync">SYNC_LOCK</span></div></div>
+    <div class="hud-panel radar-panel"><canvas id="hud-radar"></canvas><div class="radar-caption"><span id="hud-radar-title">BAR</span> // <span id="hud-sync">SYNC_LOCK</span></div></div>
     <div class="hud-panel telemetry-block tele-b">
       <div class="sys-stats-grid">
         <div class="stat-row"><span class="stat-label">AUDIO_NODE:</span><span class="stat-val b" id="hud-audionode">OFF</span></div>
@@ -2948,6 +3042,8 @@ function refreshTheme() {
     if (logo && typeof THEME_LOGOS !== 'undefined') logo.src = THEME_LOGOS[currentTheme] || THEME_LOGOS.default;
     const nm = $('dj-theme-name');
     if (nm && typeof DJ_THEME_NAMES !== 'undefined') nm.textContent = DJ_THEME_NAMES[currentTheme] || 'Oscuro';
+    const radarTitle = $('hud-radar-title');
+    if (radarTitle) radarTitle.textContent = 'BAR';
     const engine = $('djx-engine-status');
     if (engine) {
         fetch(DJ_API_URL.replace('/analyze-dj', '/health'), { cache: 'no-store' })

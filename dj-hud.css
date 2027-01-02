@@ -19,10 +19,10 @@ body #dj-mode {
 body #dj-mode[data-skin="default"]:not([data-mode="light"]) { --h-a: #60a5fa; --h-b: #a78bfa; }
 /* Retro · noche: madera, naranja y turquesa */
 body #dj-mode[data-skin="retro"]:not([data-mode="light"]) {
-    --h-bg: #16130f; --h-panel: linear-gradient(180deg, #2a241b, #17140f); --h-inset: #0f0d0a; --h-text: #eadfc8; --h-muted: #a39373;
-    --h-border: #8a7248; --h-a: #e8742a; --h-b: #2fb5a8; --h-amber: #d8ad67; --h-red: #d9534f; --h-on: #1a0c02; --h-r: 6px; --h-r-s: 3px;
-    --h-glow: rgba(232, 116, 42, .32); --h-shadow: 0 10px 26px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 255, 255, .06);
-    --h-font: 'Inter', sans-serif; --h-disc-rim: #bfbfbf;
+    --h-bg: radial-gradient(ellipse at 50% -10%, #20286f 0%, #10153f 55%, #080d2d 100%); --h-panel: linear-gradient(160deg, rgba(31, 38, 112, .96), rgba(10, 14, 48, .97)); --h-inset: #080d2d; --h-text: #f7f2ff; --h-muted: #9dcfff;
+    --h-border: rgba(66, 199, 255, .55); --h-a: #ff4fb8; --h-b: #42c7ff; --h-amber: #7d5cff; --h-red: #ff397f; --h-on: #080d2d; --h-r: 10px; --h-r-s: 6px;
+    --h-glow: rgba(255, 79, 184, .38); --h-shadow: 0 10px 26px rgba(0, 0, 0, .6), 0 0 18px rgba(66, 199, 255, .12);
+    --h-font: 'Inter', sans-serif; --h-disc-rim: #252d78;
 }
 /* Futbool · noche: estadio */
 body #dj-mode[data-skin="futbool"]:not([data-mode="light"]) {
@@ -60,8 +60,8 @@ body #dj-mode[data-mode="light"] {
     --h-deckbg: var(--h-panel); --h-mixbg: var(--h-panel); --h-libbg: var(--h-panel); --h-disc-rim: #cbd5e1;
 }
 body #dj-mode[data-skin="retro"][data-mode="light"] {
-    --h-bg: #efe4cc; --h-panel: linear-gradient(180deg, #f8f0de, #ecdfc2); --h-inset: #e4d5b4; --h-text: #3a2a18; --h-muted: #7a6446; --h-border: #a8743a;
-    --h-line: rgba(58, 42, 24, .14); --h-a: #b0652f; --h-b: #1f8a80; --h-amber: #8a5a1a; --h-red: #b3402e; --h-r: 6px; --h-r-s: 3px; --h-glow: rgba(176, 101, 47, .3); --h-disc-rim: #b08a58;
+    --h-bg: linear-gradient(180deg, #edf7ff, #ded9ff); --h-panel: linear-gradient(180deg, #ffffff, #edf2ff); --h-inset: #ddeaff; --h-text: #10183a; --h-muted: #59678e; --h-border: rgba(37, 88, 180, .45);
+    --h-line: rgba(16, 24, 58, .12); --h-a: #c52b99; --h-b: #1678c8; --h-amber: #6d44d9; --h-red: #d92d68; --h-r: 10px; --h-r-s: 6px; --h-glow: rgba(197, 43, 153, .24); --h-disc-rim: #a8b9ed;
 }
 body #dj-mode[data-skin="futbool"][data-mode="light"] {
     --h-bg: linear-gradient(180deg, #e6f6ff, #f4fbff); --h-panel: linear-gradient(180deg, #ffffff, #e9f7ff); --h-inset: #dceffb; --h-text: #082f49; --h-muted: #4b7189;
@@ -184,6 +184,8 @@ body #dj-mode[data-mode="light"] .hud-select, body #dj-mode[data-mode="light"] .
 #dj-mode canvas.wave-canvas { width: 100%; height: 46px; background: var(--h-inset); border: 1px solid var(--h-line); border-radius: var(--h-r-s); cursor: pointer; touch-action: none; }
 #dj-mode .radar-panel { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px; gap: 4px; }
 #dj-mode #hud-radar { width: 150px; height: 112px; }
+#dj-mode #hud-radar { image-rendering: auto; border: 1px solid var(--h-border); border-radius: var(--h-r-s); }
+#dj-mode[data-skin="retro"] #hud-radar { image-rendering: pixelated; background: #080d2d; border: 2px solid #42c7ff; border-radius: 6px; }
 #dj-mode .radar-caption { font-size: 10px; letter-spacing: .08em; color: var(--h-b); text-align: center; }
 
 /* ---------------------------------------------------------------- consola */
@@ -226,12 +228,11 @@ body #dj-mode .platter-ring .platter-disc.is-scratch { cursor: grabbing; }
 body #dj-mode[data-skin="hacker"] .platter-ring .platter-disc { background: none !important; box-shadow: none !important; }
 body #dj-mode[data-skin="hacker"] .platter-ring .platter-disc svg { display: block; }
 body #dj-mode[data-skin="hacker"] .platter-ring .platter-disc::after { display: none !important; }
-body #dj-mode[data-skin="futbool"] .platter-ring .platter-disc { background: url('./PelotaDJ.png') center / contain no-repeat !important; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .5)) !important; box-shadow: none !important; }
+body #dj-mode[data-skin="futbool"] .platter-ring .platter-disc { background: url('./futbool-platillo.webp') center / contain no-repeat !important; filter: drop-shadow(0 8px 10px rgba(0, 0, 0, .5)) !important; box-shadow: none !important; }
 body #dj-mode[data-skin="futbool"] .platter-ring .platter-disc::after { display: none !important; }
 body #dj-mode[data-skin="synthwave"] .platter-ring .platter-disc { background: radial-gradient(circle, #1a0b3a 0 5%, var(--deck) 6% 22%, #120628 23% 25%, transparent 26%), conic-gradient(from 0deg, #01cdfe, #b967ff, #ff71ce, #01cdfe) !important; }
 body #dj-mode[data-skin="synthwave"][data-mode="light"] .platter-ring .platter-disc { background: radial-gradient(circle, #fff 0 5%, var(--deck) 6% 22%, #e9defa 23% 25%, transparent 26%), conic-gradient(from 0deg, #c9b6f5, #e9d5ff, #fbcfe8, #c9b6f5) !important; }
 body #dj-mode[data-skin="comic"] .platter-ring .platter-disc { background: radial-gradient(circle, #ef4444 0 7%, #000 8% 19%, transparent 20%), repeating-radial-gradient(circle, #000 0 3px, #fde047 3px 13px) !important; box-shadow: 4px 4px 0 #000 !important; border: 4px solid #000 !important; }
-body #dj-mode[data-skin="retro"][data-mode="light"] .platter-ring .platter-disc { background: radial-gradient(circle, #3a2a18 0 3%, var(--deck) 4% 22%, #7a5a30 23% 25%, transparent 26%), repeating-radial-gradient(circle, #2b2217 0 2px, #3b2f20 2px 3px) !important; }
 #dj-mode .platter-center-badge { position: absolute; width: 54px; height: 54px; border-radius: 50%; background: var(--h-inset); border: 1px solid var(--deck); display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 9px; font-weight: 700; color: var(--deck); pointer-events: none; text-shadow: 0 0 8px color-mix(in srgb, var(--deck) 50%, transparent); }
 body #dj-mode[data-skin="futbool"] .platter-center-badge { display: none; }
 
@@ -402,3 +403,87 @@ body #dj-mode[data-skin="hacker"] .hud-btn, body #dj-mode[data-skin="hacker"] .p
     #dj-mode .djx-mobile-player { flex: 1 1 auto; min-height: 0; }
 }
 @media (prefers-reduced-motion: reduce) { #dj-mode .pulse-dot, #dj-mode .hud-btn.rec.on { animation: none; } }
+
+/* Fondo Futbool del modo DJ */
+body #dj-mode[data-skin="futbool"]:not([data-mode="light"]) {
+    background:
+        linear-gradient(rgba(4, 18, 38, .38), rgba(4, 18, 38, .62)),
+        url('./theme-futbool-desktop.webp') center / cover no-repeat,
+        var(--h-bg);
+}
+body #dj-mode[data-skin="futbool"][data-mode="light"] {
+    background:
+        linear-gradient(rgba(230, 246, 255, .42), rgba(244, 251, 255, .68)),
+        url('./theme-futbool-desktop.webp') center / cover no-repeat,
+        var(--h-bg);
+}
+body #dj-mode[data-skin="futbool"] .hud-panel,
+body #dj-mode[data-skin="futbool"] .sys-header {
+    backdrop-filter: blur(8px);
+}
+body #dj-mode[data-skin="futbool"]:not([data-mode="light"]) .hud-panel {
+    background-color: rgba(8, 36, 64, .10);
+}
+body #dj-mode[data-skin="futbool"][data-mode="light"] .hud-panel {
+    background-color: rgba(244, 251, 255, .12);
+}
+@media (max-width: 640px) {
+    body #dj-mode[data-skin="futbool"]:not([data-mode="light"]) {
+        background:
+            linear-gradient(rgba(4, 18, 38, .42), rgba(4, 18, 38, .68)),
+            url('./theme-futbool-mobile.webp') center / cover no-repeat,
+            var(--h-bg);
+    }
+    body #dj-mode[data-skin="futbool"][data-mode="light"] {
+        background:
+            linear-gradient(rgba(230, 246, 255, .46), rgba(244, 251, 255, .72)),
+            url('./theme-futbool-mobile.webp') center / cover no-repeat,
+            var(--h-bg);
+    }
+}
+
+/* Platillos personalizados del modo DJ */
+body #dj-mode[data-skin="default"] .platter-ring .platter-disc,
+body #dj-mode[data-skin="retro"] .platter-ring .platter-disc,
+body #dj-mode[data-skin="futbool"] .platter-ring .platter-disc,
+body #dj-mode[data-skin="hacker"] .platter-ring .platter-disc,
+body #dj-mode[data-skin="synthwave"] .platter-ring .platter-disc,
+body #dj-mode[data-skin="comic"] .platter-ring .platter-disc {
+    background-position: center !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    border: 0 !important;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .45) !important;
+}
+body #dj-mode[data-skin="default"] .platter-ring .platter-disc { background-image: url('./oscuro-platillo.webp') !important; }
+body #dj-mode[data-skin="retro"] .platter-ring .platter-disc { background-image: url('./retro-platillo.webp') !important; }
+body #dj-mode[data-skin="retro"] .platter-ring .platter-disc,
+body #dj-mode[data-skin="retro"][data-mode="light"] .platter-ring .platter-disc,
+body #dj-mode[data-skin="retro"][data-mode="dark"] .platter-ring .platter-disc {
+    background: url('./retro-platillo.webp') center / contain no-repeat !important;
+    background-image: url('./retro-platillo.webp') !important;
+    background-size: contain !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    border: 0 !important;
+    border-radius: 50% !important;
+    clip-path: none !important;
+    filter: none !important;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .45) !important;
+}
+body #dj-mode[data-skin="futbool"] .platter-ring .platter-disc { background-image: url('./futbool-platillo.webp') !important; }
+body #dj-mode[data-skin="hacker"] .platter-ring .platter-disc { background-image: url('./hacker-platillo.webp') !important; }
+body #dj-mode[data-skin="synthwave"] .platter-ring .platter-disc { background-image: url('./synthwave-platillo.webp') !important; }
+body #dj-mode[data-skin="synthwave"][data-mode="light"] .platter-ring .platter-disc {
+    background: url('./synthwave-platillo.webp') center / contain no-repeat !important;
+    background-image: url('./synthwave-platillo.webp') !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    border: 0 !important;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, .45) !important;
+    filter: none !important;
+}
+body #dj-mode[data-skin="comic"] .platter-ring .platter-disc { background-image: url('./comic-platillo.webp') !important; }
+body #dj-mode .platter-ring .platter-disc::after,
+body #dj-mode .platter-ring .platter-disc svg { display: none !important; }

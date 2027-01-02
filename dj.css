@@ -584,13 +584,13 @@ body.theme-hacker #dj-mode:not([data-mode="light"]) .djx-deck.is-playing {
 }
 
 /* ---------- RETRO · 8-bit arcade ---------- */
-#dj-mode[data-skin="retro"] { background: #1a1c2c; font-size: 12px; }
-#dj-mode[data-skin="retro"] .djx-header { background: #29366f; border-bottom: 4px solid #fff; box-shadow: 0 4px 0 #000; }
+#dj-mode[data-skin="retro"] { background: #080d2d; font-size: 12px; }
+#dj-mode[data-skin="retro"] .djx-header { background: #252d78; border-bottom: 2px solid #42c7ff; box-shadow: 0 4px 18px rgba(66,199,255,.18); }
 #dj-mode[data-skin="retro"] .djx-deck,
 #dj-mode[data-skin="retro"] .djx-mixer,
 #dj-mode[data-skin="retro"] .djx-library,
 #dj-mode[data-skin="retro"] .djx-setbar {
-    border: 4px solid #fff; border-radius: 0; background: #29366f; box-shadow: 6px 6px 0 #000;
+    border: 2px solid #42c7ff; border-radius: 10px; background: linear-gradient(160deg, #252d78, #10153f); box-shadow: 0 10px 24px rgba(0,0,0,.35), 0 0 16px rgba(255,79,184,.12);
 }
 #dj-mode[data-skin="retro"] .djx-deck.is-playing { border-color: #ffcd75; box-shadow: 6px 6px 0 #000, 0 0 0 3px #ffcd75; }
 #dj-mode[data-skin="retro"] .djx-title { font-size: 9px; line-height: 1.5; }
@@ -629,9 +629,9 @@ body.theme-hacker #dj-mode:not([data-mode="light"]) .djx-deck.is-playing {
 #dj-mode[data-skin="futbool"] .djx-mixer,
 #dj-mode[data-skin="futbool"] .djx-library,
 #dj-mode[data-skin="futbool"] .djx-setbar {
-    border-radius: 22px; border: 1px solid rgba(255,255,255,.55); backdrop-filter: blur(12px);
-    background: linear-gradient(160deg, rgba(224,247,255,.2), rgba(56,189,248,.1));
-    box-shadow: 0 10px 34px rgba(0,180,255,.22);
+    border-radius: 22px; border: 1px solid rgba(255,255,255,.22); backdrop-filter: none;
+    background: transparent;
+    box-shadow: none;
 }
 #dj-mode[data-skin="futbool"] .djx-deck::before {
     content: ""; position: absolute; left: 0; right: 0; top: 0; height: 7px; z-index: 3; pointer-events: none;
@@ -652,7 +652,7 @@ body.theme-hacker #dj-mode:not([data-mode="light"]) .djx-deck.is-playing {
 }
 #dj-mode[data-skin="futbool"] .djx-disc {
     border: 0;
-    background: url('./PelotaDJ.png') center / contain no-repeat;
+    background: url('./futbool-platillo.webp') center / contain no-repeat;
     box-shadow: none;
     filter: drop-shadow(0 8px 10px rgba(0,0,0,.4)) drop-shadow(0 0 12px rgba(56,189,248,.45));
 }
@@ -1342,15 +1342,15 @@ body.theme-hacker #dj-mode:not([data-mode="light"]) .djx-deck.is-playing {
 }
 
 #dj-mode[data-skin="retro"][data-mode="light"] {
-    --accent: #9b6737;
-    --accent-glow: rgba(155,103,55,.22);
-    color: #382d20;
-    background: radial-gradient(ellipse at top, #f8f2e7, #e6ddcd 72%);
+    --accent: #c52b99;
+    --accent-glow: rgba(197,43,153,.22);
+    color: #10183a;
+    background: radial-gradient(ellipse at top, #edf7ff, #ded9ff 72%);
 }
 #dj-mode[data-skin="retro"][data-mode="light"] .djx-header {
-    color: #382d20;
-    background: rgba(247,241,230,.96);
-    border-color: #c9b99d;
+    color: #10183a;
+    background: rgba(244,248,255,.96);
+    border-color: #9bb7eb;
 }
 #dj-mode[data-skin="retro"][data-mode="light"] .djx-deck,
 #dj-mode[data-skin="retro"][data-mode="light"] .djx-mixer,
@@ -1409,10 +1409,10 @@ body.theme-hacker #dj-mode:not([data-mode="light"]) .djx-deck.is-playing {
 }
 
 #dj-mode[data-skin="retro"][data-mode="dark"] {
-    --accent: #d2a15b;
-    --accent-glow: rgba(210,161,91,.2);
-    color: #eee2cb;
-    background: radial-gradient(ellipse at top, #30271e, #191613 72%);
+    --accent: #ff4fb8;
+    --accent-glow: rgba(255,79,184,.24);
+    color: #f7f2ff;
+    background: radial-gradient(ellipse at top, #252d78, #080d2d 72%);
 }
 #dj-mode[data-skin="retro"][data-mode="dark"] .djx-header {
     color: #eee2cb;

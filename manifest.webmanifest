@@ -13,9 +13,9 @@
   "categories": ["music", "entertainment"],
   "icons": [
     {
-      "src": "./ICONO NEW.jpg",
+      "src": "./app-icon-512.png",
       "sizes": "any",
-      "type": "image/jpeg",
+      "type": "image/png",
       "purpose": "any"
     },
     {

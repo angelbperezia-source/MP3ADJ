@@ -30,3 +30,35 @@ QUÉ CAMBIA EN CADA TEMA
 NO INCLUYE (todavía)
   - Modo día/noche del reproductor normal (solo existe en el modo DJ).
   - El reproductor móvil DENTRO del modo DJ (djx-mobile-player): no se tocó en esta entrega.
+
+
+NOTA DE ACTUALIZACIÓN ACTUAL
+
+Versión de entrega: v10_paneles.zip (incluye los cambios de v9).
+
+CAMBIOS ACTUALIZADOS
+  - Estilo de hardware realista en lugar de glass (rediseno.css).
+  - Consola de audio únicamente debajo del visualizador.
+  - Fuegos artificiales activados solo por golpes de bajo entre 40 y 150 Hz.
+  - Cómic: Volver y Rehacer disponibles con Ctrl+Z y Ctrl+Y.
+  - Futbool: juego de penales con arquero.
+  - Retro con estilo Vice City; Oscuro con gris y negro.
+  - Firma "angel nomas" con calavera de código y redes.
+  - Skins por tema: panel, platillo, brazo, perillas, botones y logo.
+  - Robot asistente en el Modo DJ.
+  - Instalación sin internet, ícono de la app y platillo de Futbool corregidos.
+  - Marcos individuales agregados a Carga de música, Biblioteca y Visualizador.
+
+PENDIENTE
+  - Elegir qué mejoras adicionales implementar.
+  - Diseñar un pad individual para los pads del mixer.
+  - Agregar los marcos nuevos al Modo DJ.
+  - El Modo DJ todavía busca imágenes viejas dentro de una carpeta skins
+    que no está incluida en el repositorio. Algunas partes podrían seguir
+    dependiendo de esas imágenes hasta reemplazar esas rutas.
+
+POR PROBAR EN PANTALLA
+  - Texto de Cómic.
+  - Marcos de los temas en celulares.
+  - Desplazamiento de la Biblioteca.
+  - Juegos y controles.

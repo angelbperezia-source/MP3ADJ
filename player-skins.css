@@ -18,12 +18,12 @@ body {
     --ds-a: #60a5fa; --ds-b: #22d3ee; --ds-c: #a78bfa; --ds-metal: #2a2d34; --ds-panel: #14161b;
 }
 body.theme-retro {
-    --p-a: #ffcd75; --p-b: #01cdfe; --p-c: #ff004d;
-    --p-line: #ffffff; --p-corner: #ffcd75; --p-tick: #01cdfe; --p-text: #f4f4f4; --p-muted: #94b0c2;
+    --p-a: #ff4fb8; --p-b: #42c7ff; --p-c: #7d5cff;
+    --p-line: #42c7ff; --p-corner: #ff4fb8; --p-tick: #42c7ff; --p-text: #f7f2ff; --p-muted: #9dcfff;
     --p-r: 0px; --p-bt: 4px; --p-bl: 12px;
-    --p-fill1: #ffcd75; --p-fill2: #e8a03a; --p-on: #1a1c2c; --p-glow: rgba(255, 205, 117, .6);
+    --p-fill1: #ff4fb8; --p-fill2: #7d5cff; --p-on: #080d2d; --p-glow: rgba(255, 79, 184, .6);
     --p-title: 'Press Start 2P', monospace;
-    --ds-a: #ffcd75; --ds-b: #01cdfe; --ds-c: #ff004d; --ds-metal: #3b4a8a; --ds-panel: #1a1c2c;
+    --ds-a: #ff4fb8; --ds-b: #42c7ff; --ds-c: #7d5cff; --ds-metal: #252d78; --ds-panel: #080d2d;
 }
 body.theme-futbool {
     --p-a: #38bdf8; --p-b: #ffffff; --p-c: #fde047;
