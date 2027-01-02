@@ -164,7 +164,7 @@
         return { f: freq.arr, t: time.arr, level: sum / (n * 255) * 1.7, bass: bass / (4 * 255) };
     }
     const PLATOS = {};
-    [['default', 'oscuro'], ['hacker', 'hacker']].forEach(([skin, f]) => { PLATOS[skin] = new Image(); PLATOS[skin].src = './' + f + '-platillo.webp'; });
+    ['default:oscuro', 'hacker:hacker', 'retro:retro', 'futbool:futbool', 'synthwave:synthwave', 'comic:comic'].map(x => x.split(':')).forEach(([skin, f]) => { PLATOS[skin] = new Image(); PLATOS[skin].src = './' + f + '-platillo.webp'; });
     function drawJog(cv, S, playing, now) {
         const c = st.colors, pixel = st.skin === 'retro', ctx = fitCanvas(cv, pixel);
         if (!ctx) return;
